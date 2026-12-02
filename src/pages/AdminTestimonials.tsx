@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
 import { checkAdminAuth } from '../lib/adminAuth';
+import { stimmenAktion } from '../lib/adminTestimonials';
 import { Upload, Trash2, Save, Plus, GripVertical, Eye, EyeOff } from 'lucide-react';
 import AdminNavigation from '../components/AdminNavigation';
 import VideoModal from '../components/VideoModal';
@@ -46,12 +47,7 @@ export default function AdminTestimonials() {
 
   const loadTestimonials = async () => {
     try {
-      const { data, error } = await supabase
-        .from('testimonials')
-        .select('*')
-        .order('display_order', { ascending: true });
-
-      if (error) throw error;
+      const { testimonials: data } = await stimmenAktion<{ testimonials: Testimonial[] }>({ action: 'list' });
       setTestimonials(data || []);
     } catch (error) {
       console.error('Error loading testimonials:', error);
@@ -84,17 +80,11 @@ export default function AdminTestimonials() {
         throw new Error(`Upload fehlgeschlagen: ${uploadError.message}`);
       }
 
-      const { error: updateError } = await supabase
-        .from('testimonials')
-        .update({
-          thumbnail_path: filePath,
-          updated_at: new Date().toISOString()
-        })
-        .eq('id', testimonialId);
-
-      if (updateError) {
+      try {
+        await stimmenAktion({ action: 'update', id: testimonialId, values: { thumbnail_path: filePath } });
+      } catch (updateError) {
         console.error('Update error:', updateError);
-        throw new Error(`Datenbankaktualisierung fehlgeschlagen: ${updateError.message}`);
+        throw new Error(`Datenbankaktualisierung fehlgeschlagen: ${updateError instanceof Error ? updateError.message : updateError}`);
       }
 
       await loadTestimonials();
@@ -118,23 +108,22 @@ export default function AdminTestimonials() {
     try {
       const maxOrder = Math.max(...testimonials.map(t => t.display_order), -1);
 
-      const { error } = await supabase
-        .from('testimonials')
-        .insert({
+      await stimmenAktion({
+        action: 'create',
+        values: {
           name: newTestimonial.name,
           role: newTestimonial.role,
           vimeo_url: newTestimonial.vimeo_url,
           display_order: maxOrder + 1,
-          is_active: true
-        });
-
-      if (error) throw error;
+          is_active: true,
+        },
+      });
 
       setNewTestimonial({ name: '', role: '', vimeo_url: '' });
       loadTestimonials();
     } catch (error) {
       console.error('Error adding testimonial:', error);
-      alert('Fehler beim Hinzufügen');
+      alert(`Fehler beim Hinzufügen: ${error instanceof Error ? error.message : error}`);
     } finally {
       setSaving(false);
     }
@@ -142,19 +131,11 @@ export default function AdminTestimonials() {
 
   const handleUpdateTestimonial = async (id: string, updates: Partial<Testimonial>) => {
     try {
-      const { error } = await supabase
-        .from('testimonials')
-        .update({
-          ...updates,
-          updated_at: new Date().toISOString()
-        })
-        .eq('id', id);
-
-      if (error) throw error;
+      await stimmenAktion({ action: 'update', id, values: updates });
       loadTestimonials();
     } catch (error) {
       console.error('Error updating testimonial:', error);
-      alert('Fehler beim Aktualisieren');
+      alert(`Fehler beim Aktualisieren: ${error instanceof Error ? error.message : error}`);
     }
   };
 
@@ -162,22 +143,12 @@ export default function AdminTestimonials() {
     if (!confirm('Testimonial wirklich löschen?')) return;
 
     try {
-      if (thumbnailPath) {
-        await supabase.storage
-          .from('testimonial-thumbnails')
-          .remove([thumbnailPath]);
-      }
-
-      const { error } = await supabase
-        .from('testimonials')
-        .delete()
-        .eq('id', id);
-
-      if (error) throw error;
+      void thumbnailPath; // das Bild loescht die Server-Funktion mit
+      await stimmenAktion({ action: 'delete', id });
       loadTestimonials();
     } catch (error) {
       console.error('Error deleting testimonial:', error);
-      alert('Fehler beim Löschen');
+      alert(`Fehler beim Löschen: ${error instanceof Error ? error.message : error}`);
     }
   };
 
@@ -193,14 +164,7 @@ export default function AdminTestimonials() {
     [newTestimonials[newIndex], newTestimonials[currentIndex]];
 
     try {
-      await Promise.all(
-        newTestimonials.map((t, index) =>
-          supabase
-            .from('testimonials')
-            .update({ display_order: index })
-            .eq('id', t.id)
-        )
-      );
+      await stimmenAktion({ action: 'reorder', ids: newTestimonials.map((t) => t.id) });
       loadTestimonials();
     } catch (error) {
       console.error('Error reordering:', error);

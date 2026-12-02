@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import LogoBand from '../components/LogoBand';
-import StimmenKarten from '../components/StimmenKarten';
+import StimmenSchieber from '../components/StimmenSchieber';
+import { SCHIEBER_STIMMEN } from '../data/stimmenSchieber';
 import { CHALLENGE_STIMMEN } from '../data/challengeStimmen';
 import Navigation from '../components/Navigation';
 import Footer from '../components/Footer';
@@ -60,27 +61,24 @@ function FeedbackPlakette() {
 
 
 
-/** Der Durchgang: Montag, 07.12.2026 bis Dienstag, 15.12.2026 (Claudia, 22.11.2026). Samstag + Sonntag sind frei,
- *  deshalb laufen die sieben Tage NICHT am Stueck: Tag 1-5 = Mo-Fr (07.-11.12.), Wochenend-Pause, Tag 6 = Mo 14.12.,
- *  Tag 7 = Di 15.12. Tag n oeffnet am n-ten Werktag des Durchgangs. Nach dem Ende bleiben alle Tage lesbar, die
- *  Zeile im Kopf sagt, dass der Durchgang vorbei ist (Datum nie ohne Ablauf).
- *  Naechster Durchgang: START und ENDE hier aendern (die Wochenend-Pause steckt in freischaltung/standZeile). */
+/** Der Durchgang (Claudia, 02.12.2026 13:54 und 14:32): Tag 1-7 am Stueck, Mo 07.12. bis So 13.12.2026.
+ *  Live im Zoom (7:30 oder 18:18 Uhr): Auftakt Mo 07.12. und Abschluss Mo 14.12. - KEIN Sonntags-Abschluss.
+ *  Nach dem Ende bleiben alle Tage lesbar, die Zeile im Kopf sagt, dass der Durchgang vorbei ist.
+ *  Naechster Durchgang: START und ENDE hier aendern. */
 /** Zahl der Eingetragenen, von Claudia genannt - bis zum Start nachtragen. */
 const EINGETRAGEN = 0;
 const START = new Date(2026, 11, 7); // Montag, 07.12.2026, lokale Zeit
-const ENDE = new Date(2026, 11, 15); // Dienstag, 15.12.2026 (letzter Tag)
+const ENDE = new Date(2026, 11, 14); // Montag, 14.12.2026 Live-Abschluss (Claudia 02.12.2026 14:32)
 const VORBEREITUNG_TAG1 = false; // Streifen bleiben vor dem Start zu - die Aufwachuebung steht als 'Tipp am Morgen' davor (22.09.2026 11:24 UTC)
 
-/** Freischaltdatum je Tag (0-basiert). Samstag + Sonntag sind frei und werden uebersprungen,
- *  d. h. Tag-Index 5 (= Tag 6) faellt auf den Montag nach dem Wochenende. */
+/** Freischaltdatum je Tag (0-basiert): Tag n = START + n Tage, am Stueck. */
 function freischaltung(heute: Date, tag: number): Date {
   const start = new Date(heute); start.setHours(0, 0, 0, 0);
   const d = new Date(START);
   let offen = tag;
   while (offen > 0) {
     d.setDate(d.getDate() + 1);
-    const wt = d.getDay();
-    if (wt !== 0 && wt !== 6) offen -= 1; // nur Werktage (Mo-Fr) zaehlen
+    offen -= 1; // 7 Tage am Stück, Mo 7. bis So 13.12. (Claudia 02.12.2026 13:54)
   }
   if (start < START && tag === 0 && VORBEREITUNG_TAG1) return new Date(0);
   return d;
@@ -90,13 +88,11 @@ function freischaltung(heute: Date, tag: number): Date {
  *  (Claudia, 22.11./25.11.2026): Live-Tage Mo 07.12., Mi 09.12., Mo 14.12., je 18:18 Uhr oder morgens 7:30 Uhr (gleicher Inhalt). */
 function standZeile(heute: Date): string {
   const h = new Date(heute); h.setHours(0, 0, 0, 0);
-  if (h < START) return 'Start: Montag, 7. Dezember 2026 · 18:18 Uhr oder 7:30 Uhr · live im Zoom';
+  if (h < START) return 'Start: Montag, 7. Dezember 2026 · Du wählst: 7:30 Uhr morgens oder 18:18 Uhr abends · live im Zoom';
   if (h <= ENDE) {
     // Werktage von START bis heute zaehlen (Samstag + Sonntag sind frei).
-    let tag = 0; const d = new Date(START);
-    while (d <= h) { const wt = d.getDay(); if (wt !== 0 && wt !== 6) tag += 1; d.setDate(d.getDate() + 1); }
-    tag = Math.min(7, tag);
-    if (h.getDay() === 0 || h.getDay() === 6) return `Wochenend-Pause – weiter geht es am Montag mit Tag ${Math.min(7, tag + 1)} von 7`;
+    const tag = Math.round((h.getTime() - START.getTime()) / 86400000) + 1;
+    if (tag > 7) return 'Heute ist der Live-Abschluss – 7:30 oder 18:18 Uhr im Zoom';
     return `Die Challenge läuft – heute ist Tag ${tag} von 7`;
   }
   return 'Der Durchgang vom 7. Dezember ist beendet – trag dich ein, du erfährst als Erste, wann es wieder losgeht';
@@ -112,6 +108,28 @@ const KURZ = new Intl.DateTimeFormat('de-DE', { weekday: 'short', day: 'numeric'
 /** Nach Claudias Diktat vom 24.10.2026 09:32 UTC. */
 // Auf vier Punkte gekuerzt, nur aus Claudias Diktat vom 24.10.2026 09:32 zusammengezogen (Vorschlag 24.10.2026 23:20);
 // die 30-Minuten-Zeile entfaellt, weil oben jetzt "Du entscheidest: eine Minute oder 30 Minuten" steht.
+/** Relaunch 02.12.2026 (Claudias Projekt-Auftrag): Fakten-Kacheln, Treppen-Texte, Fragen. */
+const FAKTEN: [string, string, string][] = [
+  ['Zeitaufwand', '7 Tage · 30 Min. pro Tag', 'inklusive 1-Minuten-Handyvideo'],
+  ['Begleitung', 'Audio-Impuls + Workbook', 'jeden Tag, in einer geschützten Gruppe'],
+  ['Highlight', 'Persönlicher Wirkungscheck', 'von Claudia an Tag 2 und Tag 6'],
+  ['Investition', '0 €', '100 % Praxis, kein Verkaufsdruck'],
+];
+const STUFEN: [string, string][] = [
+  ['Deine Kernbotschaft', 'Sag in einem klaren Satz, wofür du stehst – damit deine Wunschkunden sofort spüren: „Hier bin ich richtig.“'],
+  ['Die Zielgruppenbrille', 'Hör auf, deine Leistung nur zu erklären. Sprich so, dass dein Gegenüber sich verstanden fühlt – mit persönlichem Wirkungscheck von Claudia.'],
+  ['Raus aus der Kamera-Scheu', 'Körper, Stand und Atem – wie du Lampenfieber in echte Präsenz verwandelst.'],
+  ['Deine Umsatzstimme', 'Wie du mit Betonung und bewussten Pausen dafür sorgst, dass man dir bis zum letzten Wort zuhört.'],
+  ['Storytelling, das verbindet', 'Wie du echte Geschichten erzählst, die im Kopf und im Herzen bleiben – ganz ohne Verkaufs-Floskeln.'],
+  ['Klarheit & Einladung', 'Wie aus interessierten Zuschauern echte Kundenanfragen werden – mit persönlichem Wirkungscheck von Claudia.'],
+  ['Dein unverwechselbarer Auftritt', 'Dein fertiger Pitch für Kamera, Bühne und jedes Kundengespräch – plus gemeinsamer Live-Abschluss.'],
+];
+const FRAGEN: [string, string][] = [
+  ['Muss ich schon Kamera-Erfahrung oder Technik-Equipment haben?', 'Nein. Dein Smartphone und ein ruhiger Platz reichen völlig aus.'],
+  ['Muss ich meine Videos auf Social Media veröffentlichen?', 'Nein. Alles findet in einem geschützten Raum statt. Du entscheidest allein, wann du nach außen gehst.'],
+  ['Warum ist die Challenge kostenfrei?', 'Weil ich möchte, dass du erlebst, wie viel Wirkungskraft bereits in dir steckt. Wenn du nach den 7 Tagen tiefer einsteigen möchtest, zeige ich dir gerne, wie wir weiter zusammenarbeiten können – ganz ohne Druck.'],
+];
+
 const FUER = [
   'dein Wissen präsentieren und dich von der Masse abheben möchtest – mit Persönlichkeit, die Vertrauen schafft',
   'bereit bist, jeden Tag ein kurzes Video aufzunehmen – für mehr Vertrauen bei Interessenten und Kunden',
@@ -161,7 +179,7 @@ function VideoKopf() {
   if (an) {
     return (
       <video controls autoPlay playsInline width={540} height={960} poster="/challenge/video-claudia-poster.jpg" className={cls} aria-label="Video: Claudia Conen über die erste Emotion im Gespräch">
-        <source src="/challenge/video-claudia.mp4" type="video/mp4" />
+        <source src="/challenge/video-claudia-bruecke.mp4" type="video/mp4" />
       </video>
     );
   }
@@ -173,8 +191,8 @@ function VideoKopf() {
         <span aria-hidden="true" className="absolute bottom-4 right-4 flex h-12 w-12 items-center justify-center rounded-full bg-white/90 shadow-lg transition-transform group-hover:scale-105"><span className="ml-1 inline-block h-0 w-0 border-y-[8px] border-l-[13px] border-y-transparent border-l-[#13233F]" /></span>
       </button>
       {/* Knopf unter dem Video (Claudias Liste 24.10.2026 22:58, Punkt 2), gleiche Bauart wie die Knoepfe links. */}
-      <button type="button" onClick={() => setAn(true)} className="mt-4 inline-flex w-full items-center justify-center gap-2 font-montserrat text-sm font-bold text-midnight-blue underline decoration-[#C9A961] decoration-2 underline-offset-4 hover:text-royal-navy">
-        <span aria-hidden="true" className="inline-block h-0 w-0 border-y-[5px] border-l-[8px] border-y-transparent border-l-[#13233F]" /> Video abspielen
+      <button type="button" onClick={() => setAn(true)} className="mt-4 inline-flex w-full items-center justify-center gap-2 font-montserrat text-sm font-bold text-pearl-white underline decoration-[#C9A961] decoration-2 underline-offset-4">
+        <span aria-hidden="true" className="inline-block h-0 w-0 border-y-[5px] border-l-[8px] border-y-transparent border-l-[#F7F3EC]" /> Video abspielen
       </button>
     </div>
   );
@@ -274,6 +292,41 @@ export default function Challenge() {
     const t = window.setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
     return () => window.clearTimeout(t);
   }, []);
+  // Hintergrund-Video wie auf der Startseite: nur breit, ohne Bewegungs-/Datensparwunsch, erst nach dem Laden.
+  const kopfRef = useRef<HTMLElement>(null);
+  const [bgVideo, setBgVideo] = useState(false);
+  const [bgLaeuft, setBgLaeuft] = useState(false);
+  const [mitTon, setMitTon] = useState(false);
+  const bgRef = useRef<HTMLVideoElement>(null);
+  // Ton-Knopf (Auftrag 02.12.2026 13:48, Punkt 1): Sequenz auf Wunsch mit Stimme von vorn.
+  const tonUmschalten = () => {
+    if (!bgVideo) setBgVideo(true);
+    const v = bgRef.current;
+    const an = !mitTon;
+    setMitTon(an);
+    if (!v) return;
+    v.muted = !an;
+    if (an) { v.currentTime = 0; v.play().catch(() => {}); }
+  };
+  useEffect(() => {
+    const nav = navigator as Navigator & { connection?: { saveData?: boolean } };
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || nav.connection?.saveData) return;
+    const los = () => setBgVideo(true);
+    if (document.readyState === 'complete') { const id = window.setTimeout(los, 400); return () => window.clearTimeout(id); }
+    window.addEventListener('load', los, { once: true });
+    return () => window.removeEventListener('load', los);
+  }, []);
+  // Messe-Magnete tragen ?source=messe (bzw. utm_source=messe): leise Begrüßung im Kopf, Quelle bleibt für die Sitzung gemerkt.
+  const [messe, setMesse] = useState(false);
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search);
+    let ist = q.get('source') === 'messe' || q.get('utm_source') === 'messe';
+    try {
+      if (ist) sessionStorage.setItem('cc-quelle', 'messe');
+      else ist = sessionStorage.getItem('cc-quelle') === 'messe';
+    } catch { /* ohne Speicher geht es auch */ }
+    setMesse(ist);
+  }, []);
   // Beim Vorrendern steht hier das Bau-Datum; im Browser rechnet React mit dem echten Tag neu.
   const heute = new Date();
   const stand = standZeile(heute);
@@ -308,14 +361,37 @@ export default function Challenge() {
     return () => { ro.disconnect(); window.removeEventListener('scroll', pruefen); };
   }, []);
 
+  // JSON-LD (Relaunch 02.12.2026): Person, Event, FAQPage - dazu der bisherige HowTo-Ablauf.
+  const url = `https://claudiaconen.com${PFAD}`;
+  const person = { '@type': 'Person', '@id': 'https://claudiaconen.com/#claudia', name: 'Claudia Conen', url: 'https://claudiaconen.com/', jobTitle: 'Expertin für menschliche Wirkungskraft im KI-Zeitalter', alternateName: 'Die Umsatzstimme', address: { '@type': 'PostalAddress', addressLocality: 'Witten', addressCountry: 'DE' } };
   const strukturierteDaten = {
     '@context': 'https://schema.org',
-    '@type': 'HowTo',
-    name: '7 Tage für deine Wirkungskraft – die Video-Challenge',
-    description: 'Sieben Tage, jeden Tag ein Audio-Impuls und eine Minute Video mit dem Handy – persönlicher Wirkungscheck von Claudia Conen an Tag 2 und Tag 6. Kostenfrei, in einer WhatsApp-Gruppe.',
-    totalTime: 'P7D',
-    step: TAGE.map((t, i) => ({ '@type': 'HowToStep', position: i + 1, name: `Tag ${i + 1}: ${t.titel} (${t.schwerpunkt})`, text: t.aufgabe })),
-    url: `https://claudiaconen.com${PFAD}`,
+    '@graph': [
+      person,
+      {
+        '@type': 'Event',
+        name: '7-Tage-Video-Challenge – 7 Tage für deine Wirkungskraft',
+        description: 'Kostenfreie 7-Tage-Video-Challenge mit Claudia Conen: 30 Minuten am Tag, ein Audio-Impuls, ein Workbook und ein 1-Minuten-Handyvideo, persönlicher Wirkungscheck an Tag 2 und Tag 6, in einer geschützten Gruppe.',
+        startDate: '2026-12-07T07:30:00+01:00',
+        endDate: '2026-12-14T20:00:00+01:00',
+        eventStatus: 'https://schema.org/EventScheduled',
+        eventAttendanceMode: 'https://schema.org/OnlineEventAttendanceMode',
+        location: { '@type': 'VirtualLocation', url },
+        image: 'https://claudiaconen.com/a27/og/og-challenge-v2.jpg',
+        organizer: { '@id': 'https://claudiaconen.com/#claudia' },
+        performer: { '@id': 'https://claudiaconen.com/#claudia' },
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR', availability: 'https://schema.org/InStock', url: url + '#anmelden' },
+        url,
+      },
+      { '@type': 'FAQPage', mainEntity: FRAGEN.map(([f, a]) => ({ '@type': 'Question', name: f, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+      {
+        '@type': 'HowTo',
+        name: 'Dein Weg in 7 Tagen',
+        totalTime: 'P7D',
+        step: STUFEN.map(([n, t], i) => ({ '@type': 'HowToStep', position: i + 1, name: `Tag ${i + 1}: ${n}`, text: t })),
+        url,
+      },
+    ],
   };
 
   return (
@@ -327,79 +403,62 @@ export default function Challenge() {
         ogImage="https://claudiaconen.com/a27/og/og-challenge-v2.jpg"
       />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(strukturierteDaten) }} />
-      <Navigation hell />
+      <Navigation hell nurAnfragen />
 
       {/* Kopf: Foto-Reihen laufen hinter dem Text (Claudia, 22.09.2026 10:38 UTC: "dass diese Kacheln
           von der Webinar-Seite im Hintergrund hier auch laufen"), davor eine deckende Text-Kachel. */}
       {/* Kopf im Stil der Startseite (Claudia, 24.10.2026 20:13: "durch den Hintergrund zu unruhig ... mehr der
           Hauptseite anpassen ... schick, klar, elegant"): heller Grund, links Text, rechts ihr Video. Keine Foto-Reihen. */}
-      <header className="relative overflow-hidden bg-pearl-white pt-28 pb-14 sm:pt-32 sm:pb-20">
-        <div className="mx-auto max-w-6xl px-6">
-          <div className="mb-8 text-midnight-blue/70">
-            <Brotkrumen krumen={[{ name: '7 Tage für deine Wirkungskraft' }]} />
-          </div>
-          <div className="grid items-center gap-10 md:grid-cols-[minmax(0,1fr)_auto] md:gap-16">
-            <div className="min-w-0 text-midnight-blue">
-              <span aria-hidden="true" className={`block h-[3px] w-16 rounded-full ${GOLD}`} />
-              <p className="mt-5 font-montserrat text-xs font-extrabold uppercase tracking-[0.22em] sm:text-sm">Video-Challenge · kostenfrei</p>
-              {/* Die grosse goldene 7 von der Live-Seite zurueck (Claudia, 24.10.2026 22:19: "die goldene Sieben finde ich gut"),
-                  mit dem ruhigen Gold-Schimmer der Startseite als einzige Bewegung im Kopf. */}
-              <h1 className="mt-3 flex items-center gap-4 font-montserrat font-extrabold tracking-tight text-midnight-blue sm:gap-6">
-                <span className="gold-text-animated text-[6rem] leading-[0.85] sm:text-[9rem]">7</span>
-                <span className="text-[2.1rem] leading-[1.04] sm:text-5xl">Tage für deine<br />Wirkungskraft</span>
-              </h1>
-              {/* Handy: Video direkt unter der Ueberschrift (Claudia, 25.10.2026 02:19: "sonst wirkt das nicht"). */}
-              <figure className="mx-auto mt-6 w-64 md:hidden">
-              <VideoKopf />
-              <figcaption className="mt-4 text-center font-inter text-[15px] text-midnight-blue">
-                Du bist unsicher? <a href="tel:+4916093102073" className="font-bold underline decoration-[#C9A961] decoration-2 underline-offset-4 hover:text-royal-navy">Dann ruf mich an.</a>
-              </figcaption>
-            </figure>
-              {/* Nur zwei Schriften im Kopf: Montserrat und Inter (Claudias Liste 24.10.2026 22:58, Punkt 1). */}
-              <p className="mt-5 font-montserrat text-xl font-bold leading-snug text-midnight-blue/85 sm:text-2xl">Weil Perfektion klickbar ist und Persönlichkeit Vertrauen weckt.</p>
-              <p className="mt-4 max-w-xl font-inter text-lg leading-relaxed text-midnight-blue/85">
-                Überzeugende Rhetorik, die Vertrauen weckt – authentisch, echt, mit Leichtigkeit und mit KI-Abkürzungen.
-              </p>
-              {/* Ohne Goldflaeche, dafuer groessere Schrift (Claudia, 24.10.2026 23:32); feine Goldlinie links als Markierung. */}
-              {/* Vor dem Start: Zeiten klar untereinander, Uhr + Kamera (Claudia, 26.11.2026 19:12). */}
-              {heute < START ? (
-                <div className="mt-6 border-l-4 border-[#C9A961] pl-4 font-montserrat text-midnight-blue">
-                  <p className="text-lg font-extrabold uppercase leading-snug tracking-[0.04em] sm:text-2xl">Start: Montag, 7. Dezember 2026</p>
-                  <ul className="mt-3 space-y-2 text-lg font-bold sm:text-xl">
-                    {([['7:30 Uhr', 'für Frühaufsteher'], ['18:18 Uhr', 'am Abend']] as const).map(([zeit, wer]) => (
-                      <li key={zeit} className="flex items-center gap-3">
-                        <svg aria-hidden="true" viewBox="0 0 24 24" className="h-6 w-6 shrink-0" fill="none" stroke="#C9A961" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="13" r="8" /><path d="M12 9v4l2.5 2" /><path d="M5 3 2 6M19 3l3 3" /></svg>
-                        <span><span className="font-extrabold">{zeit}</span> <span className="font-semibold text-midnight-blue/75">{wer}</span></span>
-                      </li>
-                    ))}
-                    <li className="flex items-center gap-3">
-                      <svg aria-hidden="true" viewBox="0 0 24 24" className="h-6 w-6 shrink-0" fill="none" stroke="#C9A961" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="6" width="14" height="12" rx="2" /><path d="m16 10 6-3v10l-6-3" /></svg>
-                      <span className="font-extrabold">Live im Zoom-Call</span>
-                    </li>
-                    <li className="flex items-center gap-3">
-                      <svg aria-hidden="true" viewBox="0 0 24 24" className="h-6 w-6 shrink-0" fill="none" stroke="#C9A961" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="11" width="18" height="10" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>
-                      <span><span className="font-extrabold">Entdecke täglich deinen Mitgliederbereich:</span> <span className="font-semibold text-midnight-blue/75">deine Inhalte und Arbeitswerkzeuge. Und es wartet noch eine Überraschung auf dich.</span></span>
-                    </li>
-                  </ul>
-                </div>
-              ) : (
-                <p className="mt-6 whitespace-pre-line border-l-4 border-[#C9A961] pl-4 font-montserrat text-lg font-extrabold uppercase leading-snug tracking-[0.04em] text-midnight-blue sm:text-2xl">
-                  {stand}
-                </p>
-              )}
-              <div className="mt-7 flex flex-wrap items-center gap-4">
-                <a href="#anmelden" className={`inline-flex items-center justify-center gap-2.5 rounded-full px-9 py-5 font-montserrat text-base font-extrabold text-midnight-blue shadow-[0_10px_24px_-12px_rgba(19,35,63,0.45)] transition-transform hover:-translate-y-px sm:text-lg ${GOLD}`}>
-                  Nutze die Video-Challenge →
-                </a>
-              </div>
-            </div>
-            {/* Claudias Video komplett (Claudia, 24.10.2026 19:26), darunter der Weg zum Kalender (19:47). */}
-            <figure className="mx-auto hidden w-[320px] md:block">
-              <VideoKopf />
-              <figcaption className="mt-4 text-center font-inter text-[15px] text-midnight-blue">
-                Du bist unsicher? <a href="tel:+4916093102073" className="font-bold underline decoration-[#C9A961] decoration-2 underline-offset-4 hover:text-royal-navy">Dann ruf mich an.</a>
-              </figcaption>
-            </figure>
+      {/* Kopf nach Claudias Projekt-Auftrag "Relaunch Startbereich" (02.12.2026 13:48), 1:1, in den Markenfarben
+          (#13233F statt #0F223D, #C9A961 statt #C5A059 - Claudia: "natürlich in unseren Brandfarben").
+          Hintergrund: das Challenge-Video ab "die unsichtbare Brücke", stumm im Loop, Claudia rechts, links Weiß-Verlauf. */}
+      <header ref={kopfRef} className="relative overflow-hidden bg-white">
+        <div className="absolute inset-x-0 top-[72px] h-[58dvh] lg:inset-y-0 lg:left-auto lg:right-0 lg:top-[72px] lg:h-auto lg:w-[52%]" aria-hidden="true">
+          <img src="/challenge/video-bruecke-poster.webp" alt="" width={540} height={960} loading="eager" decoding="async" className="h-full w-full object-cover object-[50%_25%]" />
+          {bgVideo && (
+            <video ref={bgRef} className={`absolute inset-0 h-full w-full object-cover object-[50%_25%] transition-opacity duration-700 ${bgLaeuft ? 'opacity-100' : 'opacity-0'}`} muted autoPlay loop playsInline preload="metadata" poster="/challenge/video-bruecke-poster.webp" onPlaying={() => setBgLaeuft(true)} tabIndex={-1}>
+              <source src="/challenge/video-bruecke-loop.mp4" type="video/mp4" />
+            </video>
+          )}
+          {/* Weiß-Verlauf: links in die Textfläche, unten auf dem Handy in den Text. */}
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0)_55%,#FFFFFF_100%)] lg:bg-[linear-gradient(90deg,#FFFFFF_0%,rgba(255,255,255,0.88)_14%,rgba(255,255,255,0)_40%)]" />
+        </div>
+        {/* Ton-Knopf rechts bei Claudia. */}
+        <button type="button" onClick={tonUmschalten} aria-pressed={mitTon} className="absolute right-4 top-[calc(72px+58dvh-7rem)] z-10 flex items-center gap-2 rounded-full border border-white/60 bg-[#13233F]/80 px-4 py-2.5 font-montserrat text-sm font-bold text-white backdrop-blur transition-transform hover:-translate-y-px lg:bottom-10 lg:right-10 lg:top-auto">
+          {mitTon ? (
+            <><svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2"><path d="M11 5 6 9H2v6h4l5 4V5z" /><path d="M23 9l-6 6M17 9l6 6" /></svg> Ton aus</>
+          ) : (
+            <><svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2"><path d="M11 5 6 9H2v6h4l5 4V5z" /><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14" /></svg> Mit Ton ansehen</>
+          )}
+        </button>
+        <div className="relative mx-auto max-w-6xl px-6 pb-14 pt-[calc(72px+58dvh-2rem)] lg:flex lg:min-h-[100dvh] lg:items-center lg:pb-16 lg:pt-28">
+          <div className="min-w-0 text-left text-midnight-blue lg:max-w-[580px]">
+            {messe && <p className="mb-4 inline-block rounded-full border border-[#C9A961] px-4 py-1.5 font-montserrat text-sm font-bold">Schön, dass wir uns auf der Messe begegnet sind!</p>}
+            <p className="font-montserrat text-xs font-extrabold uppercase tracking-[0.18em] text-[#C9A961] sm:text-sm">Rhetorik trifft KI · 7 Tage für deine Wirkungskraft</p>
+            <h1 className="mt-4 font-montserrat text-[2rem] font-extrabold leading-[1.1] tracking-tight sm:text-5xl">
+              Menschlichkeit überzeugt,<br />weil sie unverwechselbar ist.
+            </h1>
+            <p className="mt-5 font-montserrat text-lg font-bold leading-snug">Wenn alles vergleichbar wird, entscheidet nur noch der Preis.</p>
+            <p className="mt-2 font-inter text-[17px] leading-relaxed">Schärfe in 7 Tagen deinen Auftritt vor der Kamera – damit deine Ecken und Kanten Vertrauen wecken und Kunden dich buchen, statt Preise zu vergleichen.</p>
+            <ul className="cc-kachel-gold mt-7 grid list-none gap-3 rounded-2xl p-0 sm:grid-cols-3">
+              {([
+                ['Start: Mo., 7. Dez. 2026', '7 Tage · flexibel in deinem Tempo', 'M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z'],
+                ['2 Live-Zooms im Dezember', 'Wahlweise 7:30 Uhr (Frühaufsteher) oder 18:18 Uhr (Feierabend)', 'M23 7l-7 5 7 5V7zM3 5h11a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z'],
+                ['Dein Paket (0 €)', 'Workbook, Audios & persönliches Feedback', 'M20 12v10H4V12M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z'],
+              ] as const).map(([t, x, d]) => (
+                <li key={t} className="cc-goldrahmen relative rounded-xl p-[1.5px]"><div className="h-full rounded-[10px] bg-white p-4 text-left">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="#13233F" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d={d} /></svg>
+                  <p className="mt-2 font-montserrat text-[15px] font-extrabold leading-snug">{t}</p>
+                  <p className="mt-1 font-inter text-sm leading-snug text-midnight-blue/80">{x}</p>
+                </div></li>
+              ))}
+            </ul>
+            {heute >= START && <p className="mt-5 whitespace-pre-line border-l-4 border-[#C9A961] pl-4 font-montserrat text-lg font-extrabold uppercase leading-snug">{stand}</p>}
+            {/* 3D-Button (Apple-Style) laut Auftrag, Farbwerte in Markenblau. */}
+            <a href="#anmelden" className="cc-3d-knopf mt-10 inline-flex items-center justify-center rounded-full border-t border-white/25 bg-[linear-gradient(180deg,#1E3A63_0%,#13233F_100%)] px-10 py-5 font-montserrat text-base font-extrabold text-white shadow-[0_10px_25px_-5px_rgba(19,35,63,0.45),0_4px_10px_-2px_rgba(19,35,63,0.25)] transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 sm:text-lg">
+              Kostenfrei Platz sichern
+            </a>
+            <p className="mt-3 font-inter text-sm text-[#5A6B85]">100 % kostenfrei · Geschützter Raum (kein öffentliches Posten nötig)</p>
           </div>
         </div>
       </header>
@@ -413,13 +472,23 @@ export default function Challenge() {
 
       {/* Claudias Text als sanft einblendende Stufen statt der drei weissen Kaestchen (Claudia, 24.10.2026 22:28:
           "animierte Schrift, nicht ballermaessig, die sich leicht einblendet"). */}
-      <Abschnitt id="loesung" className="bg-[#13233F] py-14 text-pearl-white sm:py-20" label="loesung-titel">
-        <div className="mx-auto max-w-4xl px-6 text-center">
-          <div className="flex justify-center"><Kicker text="Die sieben Tage" /></div>
-          {/* Claudias Wortlaut (Liste 24.10.2026 22:58, Punkt 4); die Pointe darunter ist mein Vorschlag (Punkt 6, offen). */}
-          <h2 id="loesung-titel" className="cc-zeile mt-5 font-montserrat text-5xl font-extrabold leading-none sm:text-7xl" style={{ ['--z' as string]: 0 }}>Du entscheidest.</h2>
-          <p className="cc-zeile mx-auto mt-6 max-w-2xl font-inter text-xl leading-relaxed text-pearl-white/90 sm:text-2xl" style={{ ['--z' as string]: 1 }}>Ob du eine Minute oder 30 Minuten am Tag in deine Wirkungskraft investierst.</p>
-          {/* Pointe (Claudias Punkt 6) bleibt leer, bis sie A, B oder nichts waehlt. */}
+      {/* Sektion 3: die Brücke und vier Fakten-Kacheln (Bento) - für schnelle Leser und KI-Suchmaschinen. */}
+      <Abschnitt id="fakten" className="bg-pearl-white py-16 text-midnight-blue sm:py-24" label="fakten-titel">
+        <div className="mx-auto max-w-6xl px-6">
+          <Kicker text="Die Brücke" hell />
+          <h2 id="fakten-titel" className="mt-5 max-w-4xl font-montserrat text-3xl font-extrabold leading-tight sm:text-4xl">Schluss mit glattgebügelter Austauschbarkeit: Zeig dich so, wie du wirklich bist.</h2>
+          <p className="mt-6 max-w-3xl font-inter text-lg leading-relaxed text-midnight-blue/85">
+            Heute lässt sich fast alles aufhübschen, kopieren und mit einem Klick erzeugen. Doch genau deshalb sehnen sich deine Kunden nach etwas, das man nicht nachmachen kann: nach dir. In unserer 7-Tage-Video-Challenge nutzen wir das Smartphone ganz entspannt als Werkzeug, um genau das sichtbar zu machen, was dich ausmacht: deine Stimme, deine echten Pausen, deinen Blick und deine Haltung.
+          </p>
+          <dl className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {FAKTEN.map(([was, wert, zusatz], k) => (
+              <div key={was} style={{ ['--i' as string]: k }} className={`cc-stufe bg-white p-6 transition-transform duration-300 hover:-translate-y-1 ${KACHEL}`}>
+                <dt className="font-montserrat text-xs font-extrabold uppercase tracking-[0.16em] text-[#9A7B2F]">{was}</dt>
+                <dd className="m-0 mt-3 font-montserrat text-2xl font-extrabold leading-tight">{wert}</dd>
+                <dd className="m-0 mt-2 font-inter text-[15px] leading-relaxed text-midnight-blue/80">{zusatz}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </Abschnitt>
 
@@ -429,7 +498,7 @@ export default function Challenge() {
         <div className="mx-auto max-w-6xl px-6">
           {/* Wegweiser weiter nach oben (Liste Punkt 4): nur noch eine knappe Ueberschrift ueber der Linie. */}
           <Kicker text="Dein Wegweiser" hell />
-          <h2 id="programm-titel" className="mt-4 font-montserrat text-3xl font-extrabold leading-tight sm:text-4xl">Sieben Tage – sieben Schritte.</h2>
+          <h2 id="programm-titel" className="mt-4 font-montserrat text-3xl font-extrabold leading-tight sm:text-4xl">Dein Weg in 7 Tagen: Vom „Ich mag keine Videos von mir“ zu „Das bin wirklich ich!“</h2>
           {/* Die finale Kachel geht ueber die volle Breite (Claudia, 22.09.2026 13:05 UTC: "so breit wie drei ... von ganz
               links bis ganz rechts, das ist ja der finale"); die Inhalte oeffnen sich je an ihrem Tag der Challenge-Woche. */}
           {/* Die sieben Tage untereinander, mit 3-D-Icon, zum Aufklappen; links die goldene Schiene mit Pfeil, der beim
@@ -440,7 +509,7 @@ export default function Challenge() {
           <Helix aktiv={aktiverTag} ys={sprossen.ys} hoehe={sprossen.h} />
           <ol ref={tageRef} className="grid list-none content-start gap-3 self-start p-0">
             <li className={`grid gap-1 bg-white px-5 py-5 text-midnight-blue sm:grid-cols-[170px_minmax(0,1fr)] sm:gap-6 sm:px-7 ${KACHEL}`}>
-              <p className="font-montserrat text-sm font-extrabold">Start<span className="block font-bold text-midnight-blue/65">Mo., 7. Dez. · 18:18 Uhr<br />oder 7:30 Uhr</span></p>
+              <p className="font-montserrat text-sm font-extrabold">Start<span className="block font-bold text-midnight-blue/65">Mo., 7. Dez.<br />Du wählst: 7:30 Uhr<br />oder 18:18 Uhr</span></p>
               <div className="min-w-0">
                 <p className="font-montserrat text-lg font-extrabold">Auftakt live im Zoom</p>
                 <p className="mt-1 font-inter text-[15px] leading-relaxed text-midnight-blue/80">Ein gemütliches Treffen im Zoom: kennenlernen, gemeinsam die Strategie besprechen und klaren Durchblick bekommen. Dazu deine Wochenplanung für deinen eigenen Erfolg.</p>
@@ -452,14 +521,14 @@ export default function Challenge() {
                 <li key={t.titel} data-tag={i}>
                   <details style={{ ['--i' as string]: i + 1 }} className={`group bg-white text-midnight-blue transition-shadow duration-500 ${KACHEL} ${i === aktiverTag ? 'md:border-[#C9A961] md:shadow-[0_14px_34px_-18px_rgba(201,169,97,0.75)]' : ''}`}>
                     <summary className="grid cursor-pointer list-none gap-1 px-5 py-5 sm:grid-cols-[170px_minmax(0,1fr)_auto] sm:items-center sm:gap-6 sm:px-7 [&::-webkit-details-marker]:hidden">
-                      <p className="font-montserrat text-sm font-extrabold">Tag {i + 1}<span className="block font-bold text-midnight-blue/65">{letzter ? 'Di., 15. Dez.' : KURZ.format(freischaltung(heute, i))}{(i === 2 || i === 5) && <span className="mt-0.5 block font-extrabold text-[#9A7B2F]">LIVE · 18:18 oder 7:30 Uhr</span>}</span></p>
+                      <p className="font-montserrat text-sm font-extrabold">Tag {i + 1}<span className="block font-bold text-midnight-blue/65">{KURZ.format(freischaltung(heute, i))}</span></p>
                       <div className="flex min-w-0 items-start gap-4">
                         {/* Die 3-D-Icons klein in der Zeile (Claudia, 24.10.2026 22:20: "Icons mit auf den Ablaufplan ... aufklappen und erklaeren"). */}
                         <img src={`/icons/${t.icon}.webp`} alt="" width={256} height={256} loading="lazy" decoding="async" className="mt-0.5 h-11 w-11 flex-none" />
                         <div className="min-w-0">
-                        <p className="flex flex-wrap items-center gap-2 font-montserrat text-lg font-extrabold">{t.titel}{t.feedback && <FeedbackPlakette />}</p>
+                        <p className="flex flex-wrap items-center gap-2 font-montserrat text-lg font-extrabold">{STUFEN[i]?.[0] ?? t.titel}{t.feedback && <FeedbackPlakette />}</p>
                         <p className="mt-1 font-inter text-[15px] leading-relaxed text-midnight-blue/80">
-                          {letzter ? 'Live im Zoom: deine Chance, vor allen Teilnehmern zu pitchen – freiwillig. Netzwerken untereinander und deine Auszeichnung fürs Durchziehen.' : t.schwerpunkt}
+                          {STUFEN[i]?.[1] ?? t.schwerpunkt}
                         </p>
                         </div>
                       </div>
@@ -481,12 +550,12 @@ export default function Challenge() {
               );
             })}
             <li className={`grid gap-1 bg-white px-5 py-5 text-midnight-blue sm:grid-cols-[170px_minmax(0,1fr)] sm:gap-6 sm:px-7 ${KACHEL}`}>
-              <p className="font-montserrat text-sm font-extrabold">Tag 8 · zusätzlich<span className="block font-bold text-midnight-blue/65">Di., 3. Nov.</span></p>
+              <p className="font-montserrat text-sm font-extrabold">Abschluss<span className="block font-bold text-midnight-blue/65">Mo., 14. Dez.</span><span className="mt-0.5 block font-extrabold text-[#9A7B2F]">LIVE · 7:30 oder 18:18 Uhr</span></p>
               <div className="min-w-0">
                 <div className="flex items-start gap-4">
                   <img src="/icons/schritt-2.webp" alt="" width={256} height={256} loading="lazy" decoding="async" className="mt-0.5 h-11 w-11 flex-none" />
                   <div className="min-w-0">
-                    <p className="font-montserrat text-lg font-extrabold">Netzwerken</p>
+                    <p className="font-montserrat text-lg font-extrabold">Live-Abschluss im Zoom</p>
                     <p className="mt-1 font-inter text-[15px] leading-relaxed text-midnight-blue/80">Dein Werbetag in der Gruppe: Stell dein Business vor.</p>
                   </div>
                 </div>
@@ -504,6 +573,34 @@ export default function Challenge() {
           </div>
           {/* Formular direkt nach dem Wegweiser: dort faellt die Entscheidung (Claudia, 24.10.2026 20:08: "an welcher Stelle optimal"). */}
           {/* "Was du wirklich mitnimmst" - nach Claudias Text vom 24.10.2026 23:52, Business-Fassung von ihr freigegeben (23:56). */}
+        </div>
+      </Abschnitt>
+
+      {/* Relaunch 02.12.2026, Sektion 2: der Aha-Moment, die Zahnarzt-Geschichte (Claudias Auftrag; 76 km wie im Newsletter).
+          Ersetzt den Block "Du entscheidest." (24.10.2026). */}
+      <Abschnitt id="zahnarzt" className="bg-[#13233F] py-16 text-pearl-white sm:py-24" label="zahnarzt-titel">
+        <div className="mx-auto max-w-3xl px-6">
+        <div className="min-w-0">
+          <Kicker text="Kennst du das?" />
+          <h2 id="zahnarzt-titel" className="cc-zeile mt-5 font-montserrat text-[1.7rem] font-extrabold leading-[1.15] sm:text-4xl" style={{ ['--z' as string]: 0 }}>
+            Warum fährst du 75 Kilometer zu deinem Zahnarzt – hin und zurück 150 Kilometer – obwohl direkt um die Ecke auch einer wäre?
+          </h2>
+          <div className="cc-zeile mt-8 grid gap-5 font-inter text-lg leading-relaxed text-pearl-white/90 sm:text-xl" style={{ ['--z' as string]: 1 }}>
+            <p>Du kannst ihm während der Behandlung nicht einmal über die Schulter schauen. Du weißt nicht genau, was er da gerade tut. Und fachlich haben wahrscheinlich beide das Gleiche studiert.</p>
+            <p className="font-montserrat font-bold text-pearl-white">Warum nimmst du diesen Weg trotzdem auf dich?</p>
+            <p>Weil dir dieser eine Mensch ein Gefühl gibt. Das Gefühl, sicher zu sein. Gesehen zu werden. In guten Händen zu sein.</p>
+            <p className="border-l-4 border-[#C9A961] pl-5 font-montserrat text-xl font-bold leading-snug text-pearl-white sm:text-2xl">Genau so entscheiden auch deine Wunschkunden. Ob vor der Kamera, im Online-Meeting oder im direkten Gespräch: Fachlich gut sind viele. Aber gebucht wird der Mensch, bei dem der Funke überspringt.</p>
+          </div>
+        </div>
+        </div>
+      </Abschnitt>
+
+      {/* Kundenstimmen direkt nach den 7 Tagen, danach sofort der Anmeldeknopf (Claudias Dokument 02.12.2026 13:27:
+          "Direkt nach dem Angebot / den Modulen ... gefolgt von einem direkten Call-to-Action-Button"). */}
+      <StimmenSchieber stimmen={SCHIEBER_STIMMEN} titel="Das sagen Menschen, mit denen ich gearbeitet habe" untertitel="Zuerst aus der letzten Challenge, dann aus Keynotes, Coachings und Projekten." knopf="Jetzt kostenfrei zur Challenge anmelden" ziel="#anmelden" />
+
+      <section className="bg-white pb-16 text-midnight-blue sm:pb-24" aria-label="Anmeldung">
+        <div className="mx-auto max-w-6xl px-6">
           <div className="mt-14">
             <Kicker text="Was du wirklich mitnimmst" hell />
             <div className="mt-6 grid gap-4 md:grid-cols-3">
@@ -531,41 +628,24 @@ export default function Challenge() {
             <p className="mt-4 text-center font-inter text-sm">Schon angemeldet? <a href="/mein-bereich" className="font-bold underline decoration-[#C9A961] underline-offset-4">Zum Login in deinen Mitgliederbereich →</a></p>
           </div>
         </div>
-      </Abschnitt>
+      </section>
 
 
       {/* "Das bekommst du" entfernt (Claudia, 24.10.2026 20:52: "frei erfunden"); Auftakt, Abschluss, Netzwerk-Tag und Wirkungschecks stehen in der 7-Tage-Linie. */}
 
-      <Abschnitt id="fuer-wen" className="bg-white py-16 text-midnight-blue sm:py-24" label="fuer-wen-titel">
-        <div className="mx-auto max-w-6xl px-6">
-          <Kicker text="Für wen das ist" hell />
-          <h2 id="fuer-wen-titel" className="mt-5 max-w-3xl font-montserrat text-3xl font-extrabold leading-tight sm:text-4xl">
-            Diese Challenge eignet sich für dich, wenn du …
-          </h2>
-          <div className="mt-8 grid gap-4 md:grid-cols-2">
-            <div style={{ ['--i' as string]: 0 }} className={`cc-stufe bg-white p-6 sm:p-7 ${KACHEL}`}>
-              <div className="flex items-center gap-4">
-                <img src="/a27/p/angebote/i-gehirn.webp" alt="" width={320} height={282} loading="lazy" decoding="async" className="h-16 w-16 flex-none object-contain drop-shadow-[0_8px_12px_rgba(10,22,40,0.25)]" />
-                <h3 className="font-montserrat text-base font-extrabold uppercase tracking-wide">Für dich, wenn du</h3>
-              </div>
-              <ul className="mt-4 grid list-none gap-2.5 p-0">
-                {FUER.map((z) => (
-                  <li key={z} className="flex items-start gap-3 font-inter text-[15px] leading-relaxed"><Haken /><span>{z}</span></li>
-                ))}
-              </ul>
-            </div>
-            <div style={{ ['--i' as string]: 1 }} className={`cc-stufe bg-white p-6 sm:p-7 ${KACHEL}`}>
-              <div className="flex items-center gap-4">
-                <img src="/icons/ki.webp" alt="" width={256} height={256} loading="lazy" decoding="async" className="h-16 w-16 flex-none drop-shadow-[0_8px_12px_rgba(10,22,40,0.25)]" />
-                <h3 className="font-montserrat text-base font-extrabold uppercase tracking-wide">Nicht für dich, wenn du</h3>
-              </div>
-              <ul className="mt-4 grid list-none gap-2.5 p-0">
-                {NICHT_FUER.map((z) => (
-                  <li key={z} className="flex items-start gap-3 font-inter text-[15px] leading-relaxed"><span aria-hidden="true" className="mt-0.5 font-montserrat font-black text-[#C9A961]">✕</span><span>{z}</span></li>
-                ))}
-              </ul>
-            </div>
-          </div>
+      {/* Relaunch 02.12.2026, Sektion 5: persönlicher Wirkungscheck und geschützter Raum (Claudias Wortlaut, "Kundenmagnet" ersetzt).
+          Der Block "Für wen das ist" steht nicht mehr auf der Seite (FUER/NICHT_FUER bleiben im Code). */}
+      <Abschnitt id="wirkungscheck" className="bg-pearl-white py-16 text-midnight-blue sm:py-24" label="wirkungscheck-titel">
+        <div className="mx-auto max-w-4xl px-6">
+          <Kicker text="Persönlich begleitet" hell />
+          <h2 id="wirkungscheck-titel" className="mt-5 font-montserrat text-3xl font-extrabold leading-tight sm:text-4xl">Kein anonymer Massen-Kurs: Ich höre dir persönlich zu.</h2>
+          <figure className={`m-0 mt-8 bg-white p-7 sm:p-10 ${KACHEL}`}>
+            <blockquote className="m-0 grid gap-4 font-inter text-lg leading-relaxed text-midnight-blue sm:text-xl">
+              <p>„Mir ist wichtig, dass du dich in diesen 7 Tagen sicher fühlst. Deine einminütigen Handy-Videos bleiben in unserer geschlossenen Challenge-Gruppe – du musst nichts öffentlich posten, bevor du dich damit rundum wohlfühlst.</p>
+              <p>An Tag 2 und Tag 6 schaue ich mir dein Video persönlich an und gebe dir mein direktes Feedback zu deiner Stimme, Haltung und Wirkung. Denn oft sind es genau die kleinen Nuancen, die aus einem netten Video einen echten Kundenmagneten machen.“</p>
+            </blockquote>
+            <figcaption className="mt-6 font-cormorant text-2xl italic">– Deine Claudia Conen</figcaption>
+          </figure>
         </div>
       </Abschnitt>
 
@@ -586,6 +666,12 @@ export default function Challenge() {
               <p>Mein ganzes Leben lang beschäftige ich mich damit, dass manche Menschen eine Wirkungskraft haben, die unvergesslich ist, und andere nicht.</p>
               <p className="font-semibold">Und das habe ich zu meinem Beruf gemacht und darum begleite ich dich.</p>
             </div>
+            {/* Eckdaten (E-E-A-T, Relaunch 02.12.2026) - nur Belegtes; Sat.1/RTL und "Autorin" erst mit Claudias Beleg. */}
+            <ul className="mt-7 grid list-none gap-3 p-0 font-inter text-[15px] leading-relaxed text-midnight-blue/85 sm:grid-cols-2">
+              {[['Über 30 Jahre', 'Erfahrung'], ['Autorin', '„Die Umsatzstimme“'], ['Keynote-Speakerin', 'und TV-Expertin, u. a. Sat.1 & RTL'], ['Voice-to-Brain™', 'Entwicklerin der Methode']].map(([a, b]) => (
+                <li key={a} className="border-l-2 border-[#C9A961] pl-3"><b className="block font-montserrat text-base font-extrabold text-midnight-blue">{a}</b>{b}</li>
+              ))}
+            </ul>
             <a href="/ueber-mich" className="mt-8 inline-flex items-center font-montserrat text-sm font-bold text-midnight-blue underline decoration-[#C9A961] decoration-2 underline-offset-4 hover:text-royal-navy">Mehr über Claudia – die Umsatzstimme →</a>
           </div>
         </div>
@@ -593,16 +679,33 @@ export default function Challenge() {
 
       {/* Kundenstimmen als ruhige Karten: Bild oben, Text darunter, jede Karte mit Worten (Claudia, 25.10.2026 02:29:
           "bei Sommerfeld Text drin, bei den andern nicht ... Text unter dem Bild ... etwas freier"). */}
-      <StimmenKarten stimmen={CHALLENGE_STIMMEN} ohne={['challenge-sybille', 'challenge-kornelia']} titel="Das sagen Teilnehmende der letzten Challenge" untertitel="Echte Stimmen, in ihren eigenen Worten." />
 
       {/* "Gut zu wissen, bevor es losgeht" entfernt (Claudia, 24.10.2026 20:06: zu viel Ablenkung, gehoert als Tipp-Box in die Challenge). */}
+
+      {/* Sektion 7: Klartext-FAQ (Relaunch 02.12.2026), auch als FAQPage im JSON-LD. */}
+      <Abschnitt id="fragen" className="bg-pearl-white pt-16 text-midnight-blue sm:pt-24" label="fragen-titel">
+        <div className="mx-auto max-w-3xl px-6">
+          <Kicker text="Klartext" hell />
+          <h2 id="fragen-titel" className="mt-5 font-montserrat text-3xl font-extrabold leading-tight sm:text-4xl">Deine Fragen, kurz beantwortet.</h2>
+          <div className="mt-8 grid gap-3">
+            {FRAGEN.map(([f, a]) => (
+              <details key={f} className={`group bg-white ${KACHEL}`}>
+                <summary className="flex cursor-pointer list-none items-start justify-between gap-4 px-6 py-5 font-montserrat text-lg font-extrabold leading-snug [&::-webkit-details-marker]:hidden">
+                  {f}<span aria-hidden="true" className="mt-1 flex-none text-[#9A7B2F] transition-transform duration-300 group-open:rotate-45">+</span>
+                </summary>
+                <p className="m-0 border-t border-[#C9A961]/40 px-6 pb-5 pt-4 font-inter text-[16px] leading-relaxed text-midnight-blue/85">{a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </Abschnitt>
 
       {/* Schluss: zurueck zum Formular (steht nach dem Wegweiser). */}
       <section className="bg-pearl-white pt-16 pb-4 sm:pt-20" aria-label="Eintragen">
         <div className="mx-auto max-w-6xl px-6 text-center">
           {/* Hauptknopf unten golden (Anmeldung zaehlt vor dem Start), die drei Wege darunter ruhiger (Vorschlag 24.10.2026 23:20). */}
           <a href="#anmelden" className={`inline-flex items-center justify-center gap-2.5 rounded-full px-9 py-5 font-montserrat text-base font-extrabold text-midnight-blue shadow-[0_10px_24px_-12px_rgba(19,35,63,0.45)] transition-transform hover:-translate-y-px sm:text-lg ${GOLD}`}>
-            Jetzt kostenfrei anmelden ↑
+            Ja, ich bin dabei – jetzt kostenfrei anmelden ↑
           </a>
         </div>
       </section>
@@ -613,7 +716,7 @@ export default function Challenge() {
         <div className="mx-auto max-w-5xl px-6">
           <div className="rounded-[24px] border-2 border-[#C9A961] bg-white px-7 py-10 text-center text-midnight-blue shadow-[0_30px_60px_-36px_rgba(201,169,97,0.9)] sm:px-14 sm:py-16">
             <p className="font-montserrat text-sm font-extrabold uppercase tracking-[0.22em] text-midnight-blue/75 sm:text-base">Nach der Challenge · Masterclass · 4 Wochen</p>
-            <h2 id="masterclass-titel" className="mt-4 font-montserrat text-4xl font-extrabold leading-tight sm:text-6xl"><span className="block text-2xl text-midnight-blue sm:text-3xl">Masterclass</span><span className="gold-text-animated">UNVERWECHSELBAR</span></h2>
+            <h2 id="masterclass-titel" className="mt-4 font-montserrat text-[1.85rem] font-extrabold leading-tight sm:text-6xl"><span className="block text-2xl text-midnight-blue sm:text-3xl">Masterclass</span><span className="gold-text-animated text-[1.55rem] sm:text-6xl">UNVERWECHSELBAR</span></h2>
             <p className="mt-4 font-cormorant text-2xl italic sm:text-3xl">Zeig, was in dir steckt. Schärfe deine Botschaft. Entfalte deine Wirkung.</p>
             <p className="mx-auto mt-6 max-w-3xl font-inter text-[17px] leading-relaxed text-midnight-blue/85 sm:text-lg">
               UNVERWECHSELBAR ist die Masterclass für Menschen, die ihre Präsenz, Persönlichkeit und Wirkung gezielt weiterentwickeln möchten. Von Positionierung und Kernbotschaft über Stimme, Körpersprache und Storytelling bis hin zu Kundenkommunikation, Signature Pitch und Sichtbarkeit.

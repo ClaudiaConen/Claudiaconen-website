@@ -8,7 +8,9 @@ import MobileMegaMenu from './mega-menu/MobileMegaMenu';
 
 /** hell: helle Leiste mit nachtblauer Schrift von Anfang an, oben buendig (Claudia, 22.09.2026 13:01 UTC fuer /challenge:
  *  "ganz oben ist dunkelblau und dann kommt auch wieder dunkelblau ... das obere hell ... mit blauer Schrift"). */
-export default function Navigation({ hell = false }: { hell?: boolean } = {}) {
+/** nurAnfragen: Menue leer, Logo ohne Verweis, nur der Knopf "Jetzt anfragen" (Claudia, 02.12.2026 14:31 fuer /challenge:
+ *  "die Menueliste muss komplett leer sein ... nicht dass die was anderes anklicken koennen ausser Jetzt anfragen"). */
+export default function Navigation({ hell = false, nurAnfragen = false }: { hell?: boolean; nurAnfragen?: boolean } = {}) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeMenuId, setActiveMenuId] = useState<string | null>(null);
@@ -112,6 +114,11 @@ export default function Navigation({ hell = false }: { hell?: boolean } = {}) {
     >
       <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-[72px]">
+          {nurAnfragen ? (
+            <span className="flex-shrink-0">
+              <img src="/logo-cc-192.jpg" alt="Claudia Conen – Logo" width={48} height={48} className="h-12 w-12 rounded-full object-cover" style={{ filter: 'drop-shadow(0 0 8px rgba(212,175,55,0.4))' }} />
+            </span>
+          ) : (
           <a
             href="/"
             onClick={(e) => { e.preventDefault(); navigate('/'); closeMegaMenu(); }}
@@ -135,8 +142,9 @@ export default function Navigation({ hell = false }: { hell?: boolean } = {}) {
               />
             </picture>
           </a>
+          )}
 
-          <ul className="hidden xl:flex items-center gap-1 list-none">
+          {!nurAnfragen && <ul className="hidden xl:flex items-center gap-1 list-none">
             {/* Start: der Weg zurueck. Ein echter Verweis, kein Knopf - dann sieht ihn auch
                 ein Suchprogramm, und die mittlere Maustaste oeffnet ihn im neuen Reiter. */}
             <li>
@@ -190,10 +198,10 @@ export default function Navigation({ hell = false }: { hell?: boolean } = {}) {
                 </div>
               </li>
             ))}
-          </ul>
+          </ul>}
 
-          <div className="hidden xl:flex items-center gap-3">
-            <a
+          <div className={`${nurAnfragen ? 'flex' : 'hidden xl:flex'} items-center gap-3`}>
+            {!nurAnfragen && <a
               href="https://the-power-of-ai.team"
               target="_blank"
               rel="noopener noreferrer"
@@ -211,7 +219,7 @@ export default function Navigation({ hell = false }: { hell?: boolean } = {}) {
                 loading="eager"
                 decoding="async"
               />
-            </a>
+            </a>}
             {/* Ein echter Verweis statt eines Knopfes: Als <button> war der
                 einzige Anfrage-Weg der Kopfzeile fuer Suchprogramme unsichtbar
                 (gemessen am 21.09.2026: null Verweise auf Kontakt im Menue). */}
@@ -225,12 +233,12 @@ export default function Navigation({ hell = false }: { hell?: boolean } = {}) {
             </a>
           </div>
 
-          <button
+          {!nurAnfragen && <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             className={`xl:hidden p-2 hover:text-[#D4AF37] transition-colors ${hell ? 'text-midnight-blue' : 'text-pearl-white'}`}
           >
             {isMobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
-          </button>
+          </button>}
         </div>
       </div>
 

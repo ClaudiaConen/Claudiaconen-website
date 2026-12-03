@@ -111,7 +111,7 @@ export default function ChallengeDanke() {
               <div className="flex flex-col">
                 <p className={`font-montserrat text-xs font-extrabold uppercase tracking-[0.2em] ${GOLD_TEXT}`}>Weg 1 · 7 Tage · 7 Schritte</p>
                 <h2 id="weg1-titel" className="mt-2 font-montserrat text-2xl font-extrabold leading-tight">Deine Challenge</h2>
-                <p className="mt-2 flex-1 font-inter text-[15px] leading-relaxed text-[#13233F]/80">Öffnet sich am Montag, 7. Dezember, in deinem Mitgliederbereich. Dort liegt auch dein Zoom-Link: live um 7:30 oder 18:18 Uhr.</p>
+                <p className="mt-2 flex-1 font-inter text-[15px] leading-relaxed text-[#13233F]/80">Öffnet sich am Montag, 7. Dezember, in deinem Mitgliederbereich. Dort liegt auch dein Zoom-Link: live um <b className="font-extrabold text-[#13233F]">18:18 Uhr</b>.</p>
                 <a href={MITGLIEDER} className={`mt-5 inline-flex items-center justify-center rounded-full px-7 py-3.5 font-montserrat text-sm font-bold text-[#13233F] ${GOLD}`}>Zum Mitgliederbereich →</a>
               </div>
               <ol className="grid list-none grid-cols-1 gap-2 p-0 sm:grid-cols-7 sm:items-end sm:gap-2" aria-label="Die sieben Schritte">
@@ -134,7 +134,7 @@ export default function ChallengeDanke() {
 
           <ol className="mt-5 grid list-none gap-5 p-0 md:grid-cols-2" aria-label="Weg 2 und 3">
             {[
-              { nr: 1, kicker: 'Weg 1 · 7 Stufen', titel: 'Deine Challenge', text: 'Sieben Tage, sieben Stufen. Öffnet sich am Montag, 7. Dezember, in deinem Mitgliederbereich. Dort liegt auch dein Zoom-Link: live um 7:30 oder 18:18 Uhr.', bild: '/challenge/sieben-workbooks.webp', alt: 'Die sieben Workbooks der Challenge', link: MITGLIEDER, knopf: 'Zum Mitgliederbereich', extern: false, gold: true },
+              { nr: 1, kicker: 'Weg 1 · 7 Stufen', titel: 'Deine Challenge', text: 'Sieben Tage, sieben Stufen. Öffnet sich am Montag, 7. Dezember, in deinem Mitgliederbereich. Dort liegt auch dein Zoom-Link: live um 18:18 Uhr.', bild: '/challenge/sieben-workbooks.webp', alt: 'Die sieben Workbooks der Challenge', link: MITGLIEDER, knopf: 'Zum Mitgliederbereich', extern: false, gold: true },
               { nr: 2, kicker: 'Weg 2 · dein Geschenk', titel: 'Dein Speaker-Kompendium', text: '34 Seiten zum Blättern und als PDF zum Herunterladen. Für deine nächste Rede, deinen nächsten Auftritt.', bild: '/challenge/danke-k01.webp', alt: 'Deckblatt des Speaker-Kompendiums', link: '/kompendium/', knopf: 'Kompendium öffnen', extern: true, gold: false },
               { nr: 3, kicker: 'Weg 3 · deine Möglichkeit', titel: 'Dein Weg zum Autor', text: 'Dein Kapitel im Gemeinschaftsbuch „Nicht wegklickbar.“ Schau ins Buch und trag dich auf die Warteliste ein.', bild: '/challenge/danke-buch.webp', alt: 'Das Buch Nicht wegklickbar. Die Unverwechselbaren', link: 'https://claude.ai/artifact/EyyWkG8diF2ixuvQFELkJD', knopf: 'Zum Buch', extern: true, gold: false },
             ].filter((w) => w.nr !== 1).map((w) => (
@@ -213,6 +213,7 @@ export default function ChallengeDanke() {
             <li className={`${KACHEL} p-6`}>
               <p className={`font-montserrat text-xs font-extrabold uppercase tracking-[0.2em] ${GOLD_TEXT}`}>Schritt 3</p>
               <h3 className="mt-2 font-montserrat text-xl font-extrabold">Tritt deiner Gruppe bei</h3>
+              <p className="mt-1 font-cormorant text-xl italic text-[#A8894A]" style={SERIF}>Kein Muss, sondern ein schönes Miteinander.</p>
               <p className="mt-2 font-inter text-[15px] font-semibold leading-relaxed">Wähle deine Gruppe, wenn du die Audios von Claudia auch in WhatsApp oder Telegram hören willst.</p>
               <p className="mt-2 font-inter text-sm leading-relaxed text-[#13233F]/75">Am Handy antippen, am Computer den QR-Code scannen. Ohne WhatsApp und Telegram? Auch das geht: Die ganze Challenge läuft auch ausschließlich im Mitgliederbereich (Schritt 1).</p>
               <div className="mt-4 grid gap-3">

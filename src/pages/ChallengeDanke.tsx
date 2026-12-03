@@ -78,33 +78,51 @@ export default function ChallengeDanke() {
     return () => { ro.disconnect(); window.removeEventListener('scroll', pruefen); };
   }, []);
 
-  const foto = (
-    <figure className="mx-auto w-full max-w-[340px] overflow-hidden rounded-[16px] shadow-[0_24px_50px_-28px_rgba(19,35,63,0.6)]">
-      <img src="/a27/p/ueber-claudia/erfahrung.webp" alt="Claudia Conen im dunkelblauen Blazer, lächelnd" width={900} height={1350} decoding="async" className="aspect-[4/5] w-full object-cover object-top" />
-    </figure>
-  );
 
   return (
     <div className="cc-2027 min-h-screen bg-white text-[#13233F]">
       <SEO title="Du bist dabei" description="Deine nächsten Schritte in der 7-Tage-Challenge UNVERWECHSELBAR." path="/challenge/danke" noindex />
       <Navigation hell />
 
-      {/* Kopf wie auf der Challenge-Seite: links Text, rechts Claudias Foto (Handy: Foto unter der Überschrift). */}
-      <header className="bg-white pt-36 pb-12 sm:pt-40 sm:pb-16">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-6 md:grid-cols-[minmax(0,1fr)_340px] md:gap-16">
-          <div className="min-w-0">
-            <span aria-hidden="true" className={`block h-[3px] w-16 rounded-full ${GOLD}`} />
-            <p className="mt-5 font-montserrat text-xs font-extrabold uppercase tracking-[0.22em] sm:text-sm">7 Tage UNVERWECHSELBAR · kostenfrei</p>
-            <h1 className="mt-3 font-montserrat text-[2.6rem] font-extrabold leading-[1.02] tracking-tight sm:text-6xl">
-              Du bist dabei{name ? `, ${name}` : ''}.
-              <span className="block text-[#A8894A]">Es geht los.</span>
-            </h1>
-            <div className="mt-7 md:hidden">{foto}</div>
-            <p className="mt-6 max-w-xl font-inter text-lg leading-relaxed text-[#13233F]/85">Drei kleine Schritte, dann bist du startklar. Ab dem 7. Dezember öffnet sich jeden Morgen um 5 Uhr eine neue Tür.</p>
-            <p className="mt-6 whitespace-pre-line border-l-4 border-[#C9A961] pl-4 font-montserrat text-lg font-extrabold uppercase leading-snug tracking-[0.04em] sm:text-2xl">{'Start: Montag, 7. Dezember 2026\n18:18 Uhr · live im Zoom'}</p>
-            <a href="#schritte" className={`mt-7 inline-flex items-center rounded-full px-8 py-4 font-montserrat text-base font-extrabold text-[#13233F] shadow-[0_10px_24px_-12px_rgba(19,35,63,0.45)] transition-transform hover:-translate-y-px ${GOLD}`}>Zu deinen 3 Schritten ↓</a>
+      {/* Kopf: "Du hast die Wahl – drei Wege" (Claudia, 03.12.2026 19:38): Challenge, Geschenk, Weg zum Autor - jeder Weg mit Bild
+          und Link. Die Challenge öffnet sich am 7. Dezember im Mitgliederbereich, dort liegt auch der Zoom-Link. */}
+      <header className="bg-white pt-32 pb-14 sm:pt-36 sm:pb-20">
+        <div className="mx-auto max-w-6xl px-6">
+          <div className="grid items-center gap-8 md:grid-cols-[minmax(0,1fr)_230px] md:gap-14">
+            <div className="min-w-0">
+              <span aria-hidden="true" className={`block h-[3px] w-16 rounded-full ${GOLD}`} />
+              <p className="mt-5 font-montserrat text-xs font-extrabold uppercase tracking-[0.22em] sm:text-sm">7 Tage UNVERWECHSELBAR · kostenfrei</p>
+              <h1 className="mt-3 font-montserrat text-[2.5rem] font-extrabold leading-[1.04] tracking-tight sm:text-6xl">
+                Du bist dabei{name ? `, ${name}` : ''}.
+                <span className="block text-[#A8894A]">Du hast die Wahl.</span>
+              </h1>
+              <p className="mt-5 max-w-xl font-inter text-lg leading-relaxed text-[#13233F]/85">Dein Eintrag öffnet dir drei Wege. Nimm einen, zwei oder alle drei.</p>
+            </div>
+            <figure className="mx-auto hidden w-full max-w-[230px] overflow-hidden rounded-[16px] shadow-[0_24px_50px_-28px_rgba(19,35,63,0.6)] md:block">
+              <img src="/a27/p/ueber-claudia/erfahrung.webp" alt="Claudia Conen im dunkelblauen Blazer, lächelnd" width={900} height={1350} decoding="async" className="aspect-[4/5] w-full object-cover object-top" />
+            </figure>
           </div>
-          <div className="hidden md:block">{foto}</div>
+
+          <ol className="mt-10 grid list-none gap-5 p-0 md:grid-cols-3" aria-label="Drei Wege">
+            {[
+              { nr: 1, kicker: 'Weg 1 · 7 Tage', titel: 'Deine Challenge', text: 'Öffnet sich am Montag, 7. Dezember, in deinem Mitgliederbereich. Dort liegt auch dein Zoom-Link: live um 7:30 oder 18:18 Uhr.', bild: '/challenge/sieben-workbooks.webp', alt: 'Die sieben Workbooks der Challenge', link: MITGLIEDER, knopf: 'Zum Mitgliederbereich', extern: false, gold: true },
+              { nr: 2, kicker: 'Weg 2 · Geschenk', titel: 'Dein Speaker-Kompendium', text: '34 Seiten zum Blättern und als PDF zum Herunterladen. Für deine nächste Rede, deinen nächsten Auftritt.', bild: '/challenge/danke-kompendium.webp', alt: 'Deckblatt des Speaker-Kompendiums', link: '/kompendium/', knopf: 'Kompendium öffnen', extern: true, gold: false },
+              { nr: 3, kicker: 'Weg 3 · Buch 2027', titel: 'Dein Weg zum Autor', text: 'Dein Kapitel im Gemeinschaftsbuch „Nicht wegklickbar.“ Schau ins Buch und trag dich auf die Warteliste ein.', bild: '/challenge/danke-buch.webp', alt: 'Das Buch Nicht wegklickbar. Die Unverwechselbaren', link: 'https://claude.ai/artifact/EyyWkG8diF2ixuvQFELkJD', knopf: 'Zum Buch', extern: true, gold: false },
+            ].map((w) => (
+              <li key={w.nr} className={`flex flex-col overflow-hidden rounded-[16px] border bg-white ${w.gold ? 'border-2 border-[#C9A961] shadow-[0_18px_40px_-20px_rgba(201,169,97,0.8)]' : 'border-[#13233F]/[0.13] shadow-[0_18px_40px_-28px_rgba(19,35,63,0.45)]'}`}>
+                <a href={w.link} {...(w.extern ? { target: '_blank', rel: 'noopener noreferrer' } : {})} className="flex h-48 items-center justify-center bg-[#F5F5F7] p-4" tabIndex={-1} aria-hidden="true">
+                  <img src={w.bild} alt="" loading="eager" decoding="async" className="max-h-full w-auto max-w-full object-contain drop-shadow-[0_14px_18px_rgba(19,35,63,0.28)]" />
+                </a>
+                <div className="flex flex-1 flex-col p-6">
+                  <p className={`font-montserrat text-xs font-extrabold uppercase tracking-[0.2em] ${GOLD_TEXT}`}>{w.kicker}</p>
+                  <h2 className="mt-2 font-montserrat text-xl font-extrabold">{w.titel}</h2>
+                  <p className="mt-2 flex-1 font-inter text-[15px] leading-relaxed text-[#13233F]/80">{w.text}</p>
+                  <a href={w.link} {...(w.extern ? { target: '_blank', rel: 'noopener noreferrer' } : {})} className={`mt-5 inline-flex items-center justify-center rounded-full px-7 py-3.5 font-montserrat text-sm font-bold ${w.gold ? `text-[#13233F] ${GOLD}` : 'bg-[#13233F] text-white'}`}>{w.knopf} →</a>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-8 text-center"><a href="#schritte" className="font-montserrat text-sm font-bold underline decoration-[#C9A961] decoration-2 underline-offset-4">Deine nächsten Schritte für die Challenge ↓</a></p>
         </div>
       </header>
 

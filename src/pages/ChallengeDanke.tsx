@@ -105,12 +105,39 @@ export default function ChallengeDanke() {
             </figure>
           </div>
 
-          <ol className="mt-10 grid list-none gap-5 p-0 md:grid-cols-3" aria-label="Drei Wege">
+          {/* Weg 1, quer: die Challenge mit den sieben Schritten als aufsteigende Treppe (Handy: Liste). */}
+          <section aria-labelledby="weg1-titel" className="mt-10 overflow-hidden rounded-[16px] border-2 border-[#C9A961] bg-white shadow-[0_18px_40px_-22px_rgba(201,169,97,0.8)]">
+            <div className="grid gap-6 p-6 sm:p-8 lg:grid-cols-[230px_minmax(0,1fr)] lg:gap-8">
+              <div className="flex flex-col">
+                <p className={`font-montserrat text-xs font-extrabold uppercase tracking-[0.2em] ${GOLD_TEXT}`}>Weg 1 · 7 Tage · 7 Schritte</p>
+                <h2 id="weg1-titel" className="mt-2 font-montserrat text-2xl font-extrabold leading-tight">Deine Challenge</h2>
+                <p className="mt-2 flex-1 font-inter text-[15px] leading-relaxed text-[#13233F]/80">Öffnet sich am Montag, 7. Dezember, in deinem Mitgliederbereich. Dort liegt auch dein Zoom-Link: live um 7:30 oder 18:18 Uhr.</p>
+                <a href={MITGLIEDER} className={`mt-5 inline-flex items-center justify-center rounded-full px-7 py-3.5 font-montserrat text-sm font-bold text-[#13233F] ${GOLD}`}>Zum Mitgliederbereich →</a>
+              </div>
+              <ol className="grid list-none grid-cols-1 gap-2 p-0 sm:grid-cols-7 sm:items-end sm:gap-2" aria-label="Die sieben Schritte">
+                {TAGE.map((t, i) => (
+                  <li key={t.titel} className="flex items-center gap-3 sm:flex-col sm:items-stretch sm:gap-2">
+                    <div className="hidden min-w-0 hyphens-auto break-words sm:block" lang="de">
+                      <b className="block font-montserrat text-[11.5px] font-extrabold leading-tight">{t.titel}</b>
+                      <span className="mt-1 block font-inter text-[11px] leading-snug text-[#13233F]/65">{t.text}</span>
+                    </div>
+                    <span className={`grid h-9 w-9 flex-none place-items-center rounded-full sm:hidden ${GOLD}`}><b className="font-cormorant text-lg italic text-[#13233F]" style={SERIF}>{i + 1}</b></span>
+                    <span className="min-w-0 sm:hidden"><b className="block font-montserrat text-[15px] font-extrabold leading-tight">{t.titel}</b><span className="block font-inter text-[13px] text-[#13233F]/65">{t.text}</span></span>
+                    <span aria-hidden="true" className={`hidden items-start justify-center rounded-t-[8px] pt-2 sm:flex ${GOLD}`} style={{ height: `${44 + i * 16}px` }}>
+                      <b className="font-cormorant text-[26px] italic leading-none text-[#13233F]" style={SERIF}>{String(i + 1).padStart(2, '0')}</b>
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </section>
+
+          <ol className="mt-5 grid list-none gap-5 p-0 md:grid-cols-2" aria-label="Weg 2 und 3">
             {[
               { nr: 1, kicker: 'Weg 1 · 7 Stufen', titel: 'Deine Challenge', text: 'Sieben Tage, sieben Stufen. Öffnet sich am Montag, 7. Dezember, in deinem Mitgliederbereich. Dort liegt auch dein Zoom-Link: live um 7:30 oder 18:18 Uhr.', bild: '/challenge/sieben-workbooks.webp', alt: 'Die sieben Workbooks der Challenge', link: MITGLIEDER, knopf: 'Zum Mitgliederbereich', extern: false, gold: true },
-              { nr: 2, kicker: 'Weg 2 · Geschenk', titel: 'Dein Speaker-Kompendium', text: '34 Seiten zum Blättern und als PDF zum Herunterladen. Für deine nächste Rede, deinen nächsten Auftritt.', bild: '/challenge/danke-k01.webp', alt: 'Deckblatt des Speaker-Kompendiums', link: '/kompendium/', knopf: 'Kompendium öffnen', extern: true, gold: false },
-              { nr: 3, kicker: 'Weg 3 · Buch 2027', titel: 'Dein Weg zum Autor', text: 'Dein Kapitel im Gemeinschaftsbuch „Nicht wegklickbar.“ Schau ins Buch und trag dich auf die Warteliste ein.', bild: '/challenge/danke-buch.webp', alt: 'Das Buch Nicht wegklickbar. Die Unverwechselbaren', link: 'https://claude.ai/artifact/EyyWkG8diF2ixuvQFELkJD', knopf: 'Zum Buch', extern: true, gold: false },
-            ].map((w) => (
+              { nr: 2, kicker: 'Weg 2 · dein Geschenk', titel: 'Dein Speaker-Kompendium', text: '34 Seiten zum Blättern und als PDF zum Herunterladen. Für deine nächste Rede, deinen nächsten Auftritt.', bild: '/challenge/danke-k01.webp', alt: 'Deckblatt des Speaker-Kompendiums', link: '/kompendium/', knopf: 'Kompendium öffnen', extern: true, gold: false },
+              { nr: 3, kicker: 'Weg 3 · deine Möglichkeit', titel: 'Dein Weg zum Autor', text: 'Dein Kapitel im Gemeinschaftsbuch „Nicht wegklickbar.“ Schau ins Buch und trag dich auf die Warteliste ein.', bild: '/challenge/danke-buch.webp', alt: 'Das Buch Nicht wegklickbar. Die Unverwechselbaren', link: 'https://claude.ai/artifact/EyyWkG8diF2ixuvQFELkJD', knopf: 'Zum Buch', extern: true, gold: false },
+            ].filter((w) => w.nr !== 1).map((w) => (
               <li key={w.nr} className={`flex flex-col overflow-hidden rounded-[16px] border bg-white ${w.gold ? 'border-2 border-[#C9A961] shadow-[0_18px_40px_-20px_rgba(201,169,97,0.8)]' : 'border-[#13233F]/[0.13] shadow-[0_18px_40px_-28px_rgba(19,35,63,0.45)]'}`}>
                 {w.nr === 1 ? (
                   /* Die sieben Stufen als Treppe: Tag 1 unten links, Tag 7 oben rechts; Workbooks nur klein als Zeichen. */
@@ -127,14 +154,19 @@ export default function ChallengeDanke() {
                   /* Fächer: Deckblatt vorn, drei helle Innenseiten dahinter; beim Darüberfahren/Antippen klappt er weiter auf. */
                   <a href={w.link} target="_blank" rel="noopener noreferrer" className="group relative block h-60 overflow-hidden border-b border-[#13233F]/[0.08] bg-white" aria-label="Kompendium öffnen">
                     {[
-                      { src: '/challenge/danke-k21.webp', ruhe: 'translate(48%,4%) rotate(13deg)', auf: 'translate(62%,3%) rotate(18deg)' },
-                      { src: '/challenge/danke-k13.webp', ruhe: 'translate(30%,2%) rotate(8deg)', auf: 'translate(38%,1%) rotate(11deg)' },
-                      { src: '/challenge/danke-k15.webp', ruhe: 'translate(12%,1%) rotate(3deg)', auf: 'translate(14%,0%) rotate(4deg)' },
-                      { src: '/challenge/danke-k01.webp', ruhe: 'translate(-30%,2%) rotate(-5deg)', auf: 'translate(-42%,3%) rotate(-8deg)' },
+                      { src: '/challenge/danke-k21.webp', ruhe: 'translate(76%,5%) rotate(14deg)', auf: 'translate(90%,4%) rotate(18deg)' },
+                      { src: '/challenge/danke-k13.webp', ruhe: 'translate(50%,2%) rotate(9deg)', auf: 'translate(60%,1%) rotate(12deg)' },
+                      { src: '/challenge/danke-k15.webp', ruhe: 'translate(23%,1%) rotate(4deg)', auf: 'translate(29%,0%) rotate(5deg)' },
+                      { src: '/challenge/danke-k01.webp', ruhe: 'translate(-34%,2%) rotate(-5deg)', auf: 'translate(-44%,3%) rotate(-8deg)' },
                     ].map((b) => (
-                      <img key={b.src} src={b.src} alt="" loading="eager" decoding="async" width={360} height={509}
-                        className="cc-faecher absolute left-1/2 top-[14px] -ml-[71px] h-[200px] w-auto rounded-[3px] shadow-[0_14px_26px_-12px_rgba(19,35,63,0.45)] ring-1 ring-[#13233F]/10 transition-transform duration-500 ease-out"
-                        style={{ ['--ruhe' as string]: b.ruhe, ['--auf' as string]: b.auf } as React.CSSProperties} />
+                      <span key={b.src} className="cc-faecher absolute left-1/2 top-[14px] -ml-[71px] block h-[200px] w-[141px] overflow-hidden rounded-[3px] shadow-[0_14px_26px_-12px_rgba(19,35,63,0.45)] ring-1 ring-[#13233F]/10 transition-transform duration-500 ease-out"
+                        style={{ ['--ruhe' as string]: b.ruhe, ['--auf' as string]: b.auf } as React.CSSProperties}>
+                        <img src={b.src} alt="" loading="eager" decoding="async" width={360} height={509} className="h-full w-full object-cover" />
+                        {b.src.endsWith('k01.webp') && (
+                          /* Eselsohr unten rechts: die Ecke ist umgeknickt, darunter blitzt eine helle Innenseite hervor. */
+                          <span aria-hidden="true" className="absolute bottom-0 right-0 h-[30px] w-[30px] bg-[linear-gradient(to_top_left,#ffffff_50%,#E9ECF1_50%,#F7F8FA_100%)] shadow-[-3px_-3px_6px_-2px_rgba(19,35,63,0.35)] transition-all duration-500 group-hover:h-[44px] group-hover:w-[44px]" />
+                        )}
+                      </span>
                     ))}
                   </a>
                 ) : (

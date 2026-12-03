@@ -86,7 +86,7 @@ export default function ChallengeDanke() {
       <style>{'@keyframes cc-sinken{0%,100%{transform:translateY(-3px)}50%{transform:translateY(5px)}}.cc-pfeil{animation:cc-sinken 2.4s ease-in-out infinite}@media (prefers-reduced-motion:reduce){.cc-pfeil{animation:none}}.cc-faecher{transform:var(--ruhe)}.group:hover .cc-faecher,.group:focus-visible .cc-faecher{transform:var(--auf)}@media (prefers-reduced-motion:reduce){.cc-faecher{transition:none}}'}</style>
       <Navigation hell />
 
-      {/* Kopf: "Du hast die Wahl – drei Wege" (Claudia, 03.12.2026 19:38): Challenge, Geschenk, Weg zum Autor - jeder Weg mit Bild
+      {/* Kopf (Claudia, 03.12.2026 23:03): klare Bestätigung statt "Du hast die Wahl", Bonus als Dankeschön weiter unten. Vorher: drei Wege (19:38): Challenge, Geschenk, Weg zum Autor - jeder Weg mit Bild
           und Link. Die Challenge öffnet sich am 7. Dezember im Mitgliederbereich, dort liegt auch der Zoom-Link. */}
       <header className="bg-white pt-32 pb-14 sm:pt-36 sm:pb-20">
         <div className="mx-auto max-w-6xl px-6">
@@ -96,9 +96,9 @@ export default function ChallengeDanke() {
               <p className="mt-5 font-montserrat text-xs font-extrabold uppercase tracking-[0.22em] sm:text-sm">7 Tage UNVERWECHSELBAR · kostenfrei</p>
               <h1 className="mt-3 font-montserrat text-[2.5rem] font-extrabold leading-[1.04] tracking-tight sm:text-6xl">
                 Du bist dabei{name ? `, ${name}` : ''}.
-                <span className="block text-[#A8894A]">Du hast die Wahl.</span>
+                <span className="block text-[#A8894A]">Deine 7&nbsp;Tage beginnen am 7.&nbsp;Dezember.</span>
               </h1>
-              <p className="mt-5 max-w-xl font-inter text-lg leading-relaxed text-[#13233F]/85">Dein Eintrag öffnet dir drei Wege. Nimm einen, zwei oder alle drei.</p>
+              <p className="mt-5 max-w-xl font-inter text-lg leading-relaxed text-[#13233F]/85">Hier findest du alles, was du jetzt brauchst. Und weiter unten wartet ein Geschenk auf dich.</p>
               {/* Geschenk mit langsam wanderndem Pfeil zum Bonus weiter unten (Claudia, 03.12.2026 20:34). */}
               <a href="#bonus" className="group mt-6 inline-flex items-center gap-4 rounded-full border border-[#C9A961]/60 bg-white py-2 pl-2 pr-5 shadow-[0_12px_28px_-18px_rgba(201,169,97,0.9)]">
                 <img src="/challenge/seite/paket.webp" alt="" width={48} height={48} className="h-12 w-12 object-contain" />
@@ -115,7 +115,7 @@ export default function ChallengeDanke() {
           <section aria-labelledby="weg1-titel" className="mt-10 overflow-hidden rounded-[16px] border-2 border-[#C9A961] bg-white shadow-[0_18px_40px_-22px_rgba(201,169,97,0.8)]">
             <div className="grid gap-6 p-6 sm:p-8 lg:grid-cols-[250px_minmax(0,1fr)] lg:gap-8">
               <div className="flex flex-col">
-                <p className={`font-montserrat text-xs font-extrabold uppercase tracking-[0.2em] ${GOLD_TEXT}`}>Weg 1 · 7 Schritte</p>
+                <p className={`font-montserrat text-xs font-extrabold uppercase tracking-[0.2em] ${GOLD_TEXT}`}>Deine Challenge · 7 Schritte</p>
                 <h2 id="weg1-titel" className="mt-2 font-montserrat text-2xl font-extrabold leading-tight">Deine Challenge</h2>
                 <p className="mt-2 flex-1 font-inter text-[15px] leading-relaxed text-[#13233F]/80">Öffnet sich am Montag, 7. Dezember, in deinem Mitgliederbereich. Dort liegt auch dein Zoom-Link: live um <b className="font-extrabold text-[#13233F]">18:18 Uhr</b>.</p>
                 <a href={MITGLIEDER} className={`mt-5 inline-flex items-center justify-center whitespace-nowrap rounded-full px-6 py-3.5 font-montserrat text-sm font-bold text-[#13233F] ${GOLD}`}>Zum Mitgliederbereich →</a>
@@ -209,8 +209,8 @@ export default function ChallengeDanke() {
           <ol className="mt-8 grid list-none gap-5 p-0 md:grid-cols-2" aria-label="Weg 2 und 3">
             {[
               { nr: 1, kicker: 'Weg 1 · 7 Stufen', titel: 'Deine Challenge', text: 'Sieben Tage, sieben Stufen. Öffnet sich am Montag, 7. Dezember, in deinem Mitgliederbereich. Dort liegt auch dein Zoom-Link: live um 18:18 Uhr.', bild: '/challenge/sieben-workbooks.webp', alt: 'Die sieben Workbooks der Challenge', link: MITGLIEDER, knopf: 'Zum Mitgliederbereich', extern: false, gold: true },
-              { nr: 2, kicker: 'Weg 2 · dein Geschenk', titel: 'Dein Speaker-Kompendium', text: '34 Seiten zum Blättern und als PDF zum Herunterladen. Für deine nächste Rede, deinen nächsten Auftritt.', bild: '/challenge/danke-k01.webp', alt: 'Deckblatt des Speaker-Kompendiums', link: '/kompendium/', knopf: 'Kompendium öffnen', extern: true, gold: false },
-              { nr: 3, kicker: 'Weg 3 · deine Möglichkeit', titel: 'Dein Weg zum Autor', text: 'Dein Kapitel im Gemeinschaftsbuch „Nicht wegklickbar.“, veröffentlicht 2027. Schau ins Buch und trag dich auf die Warteliste ein.', bild: '/challenge/danke-buch.webp', alt: 'Das Buch Nicht wegklickbar. Die Unverwechselbaren', link: 'https://claude.ai/artifact/EyyWkG8diF2ixuvQFELkJD', knopf: 'Zum Buch', extern: true, gold: false },
+              { nr: 2, kicker: 'Dein Geschenk', titel: 'Dein Speaker-Kompendium', text: '34 Seiten zum Blättern und als PDF zum Herunterladen. Für deine nächste Rede, deinen nächsten Auftritt.', bild: '/challenge/danke-k01.webp', alt: 'Deckblatt des Speaker-Kompendiums', link: '/kompendium/', knopf: 'Kompendium öffnen', extern: true, gold: false },
+              { nr: 3, kicker: 'Deine Möglichkeit', titel: 'Dein Weg zum Autor', text: 'Dein Kapitel im Gemeinschaftsbuch „Nicht wegklickbar.“, veröffentlicht 2027. Schau ins Buch und trag dich auf die Warteliste ein.', bild: '/challenge/danke-buch.webp', alt: 'Das Buch Nicht wegklickbar. Die Unverwechselbaren', link: 'https://claude.ai/artifact/EyyWkG8diF2ixuvQFELkJD', knopf: 'Zum Buch', extern: true, gold: false },
             ].filter((w) => w.nr !== 1).map((w) => (
               <li key={w.nr} className={`flex flex-col overflow-hidden rounded-[16px] border bg-white ${w.gold ? 'border-2 border-[#C9A961] shadow-[0_18px_40px_-20px_rgba(201,169,97,0.8)]' : 'border-[#13233F]/[0.13] shadow-[0_18px_40px_-28px_rgba(19,35,63,0.45)]'}`}>
                 {w.nr === 1 ? (

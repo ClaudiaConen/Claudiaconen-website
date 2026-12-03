@@ -83,7 +83,7 @@ export default function ChallengeDanke() {
   return (
     <div className="cc-2027 min-h-screen bg-white text-[#13233F]">
       <SEO title="Du bist dabei" description="Deine nächsten Schritte in der 7-Tage-Challenge UNVERWECHSELBAR." path="/challenge/danke" noindex />
-      <style>{'.cc-faecher{transform:var(--ruhe)}.group:hover .cc-faecher,.group:focus-visible .cc-faecher{transform:var(--auf)}@media (prefers-reduced-motion:reduce){.cc-faecher{transition:none}}'}</style>
+      <style>{'@keyframes cc-sinken{0%,100%{transform:translateY(-3px)}50%{transform:translateY(5px)}}.cc-pfeil{animation:cc-sinken 2.4s ease-in-out infinite}@media (prefers-reduced-motion:reduce){.cc-pfeil{animation:none}}.cc-faecher{transform:var(--ruhe)}.group:hover .cc-faecher,.group:focus-visible .cc-faecher{transform:var(--auf)}@media (prefers-reduced-motion:reduce){.cc-faecher{transition:none}}'}</style>
       <Navigation hell />
 
       {/* Kopf: "Du hast die Wahl – drei Wege" (Claudia, 03.12.2026 19:38): Challenge, Geschenk, Weg zum Autor - jeder Weg mit Bild
@@ -99,6 +99,12 @@ export default function ChallengeDanke() {
                 <span className="block text-[#A8894A]">Du hast die Wahl.</span>
               </h1>
               <p className="mt-5 max-w-xl font-inter text-lg leading-relaxed text-[#13233F]/85">Dein Eintrag öffnet dir drei Wege. Nimm einen, zwei oder alle drei.</p>
+              {/* Geschenk mit langsam wanderndem Pfeil zum Bonus weiter unten (Claudia, 03.12.2026 20:34). */}
+              <a href="#bonus" className="group mt-6 inline-flex items-center gap-4 rounded-full border border-[#C9A961]/60 bg-white py-2 pl-2 pr-5 shadow-[0_12px_28px_-18px_rgba(201,169,97,0.9)]">
+                <img src="/challenge/seite/paket.webp" alt="" width={48} height={48} className="h-12 w-12 object-contain" />
+                <span className="font-montserrat text-sm font-extrabold">Dein Geschenk wartet weiter unten</span>
+                <svg aria-hidden="true" viewBox="0 0 24 24" className="cc-pfeil h-5 w-5 text-[#A8894A]" fill="none" stroke="currentColor" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round"><path d="M12 4v15M5 13l7 7 7-7" /></svg>
+              </a>
             </div>
             <figure className="mx-auto hidden w-full max-w-[230px] overflow-hidden rounded-[16px] shadow-[0_24px_50px_-28px_rgba(19,35,63,0.6)] md:block">
               <img src="/a27/p/masterclass/claudia-blazer.webp" alt="Claudia Conen im hellen Blazer, lächelnd" decoding="async" className="aspect-[4/5] w-full object-cover object-top" />
@@ -196,7 +202,7 @@ export default function ChallengeDanke() {
       </section>
 
       {/* Weg 2 und 3 nach den Zugangsdaten (Claudia, 03.12.2026 20:27). */}
-      <section className="bg-white py-14 sm:py-16" aria-label="Dein Geschenk und deine Möglichkeit">
+      <section id="bonus" className="scroll-mt-24 bg-white py-14 sm:py-16" aria-label="Dein Geschenk und deine Möglichkeit">
         <div className="mx-auto max-w-6xl px-6">
           <Kicker text="Dein Bonus" />
           <h2 className="mt-4 font-montserrat text-3xl font-extrabold leading-tight sm:text-4xl">Dein Geschenk und deine Möglichkeit.</h2>

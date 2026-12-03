@@ -202,9 +202,20 @@ export default function ChallengeDanke() {
             <li className={`${KACHEL} p-6`}>
               <p className={`font-montserrat text-xs font-extrabold uppercase tracking-[0.2em] ${GOLD_TEXT}`}>Schritt 2</p>
               <h3 className="mt-2 font-montserrat text-xl font-extrabold">Speichere den Zoom-Link</h3>
-              <div className="mt-3 grid gap-2">
-                {['Mo 7. Dez.', 'Mi 9. Dez.', 'Mo 14. Dez.'].map((t) => (
-                  <a key={t} href={ZOOM} target="_blank" rel="noopener noreferrer" className="block rounded-md bg-[#FF7A00] px-3 py-2 font-montserrat text-sm font-extrabold text-white transition-transform hover:-translate-y-0.5">{t} · 18:18–19:48 Uhr →</a>
+              <div className="mt-4 grid grid-cols-3 gap-2.5">
+                {[
+                  { tag: 'Montag', nr: '7', was: 'Auftakt' },
+                  { tag: 'Mittwoch', nr: '9', was: 'Halbzeit' },
+                  { tag: 'Montag', nr: '14', was: 'Abschluss' },
+                ].map((t) => (
+                  <a key={t.nr} href={ZOOM} target="_blank" rel="noopener noreferrer" aria-label={`${t.tag}, ${t.nr}. Dezember, 18:18 Uhr, ${t.was} im Zoom`}
+                    className="overflow-hidden rounded-[10px] border border-[#13233F]/15 bg-white text-center shadow-[0_10px_22px_-16px_rgba(19,35,63,0.6)] transition-transform hover:-translate-y-0.5">
+                    <span className="block bg-[#13233F] py-1 font-montserrat text-[10px] font-bold uppercase tracking-[0.14em] text-white">{t.tag}</span>
+                    <span className="block pt-1.5 font-montserrat text-[28px] font-extrabold leading-none text-[#13233F]">{t.nr}</span>
+                    <span className="block font-montserrat text-[11px] font-bold uppercase tracking-[0.12em] text-[#13233F]/60">Dez.</span>
+                    <span className={`mt-1.5 block py-1 font-montserrat text-[13px] font-extrabold text-[#13233F] ${GOLD}`}>18:18 Uhr</span>
+                    <span className="block py-1 font-inter text-[11px] text-[#13233F]/70">{t.was}</span>
+                  </a>
                 ))}
               </div>
               <p className="mt-3 font-inter text-[15px] text-[#13233F]/80">Deine 3 Live-Termine, je 90 Minuten. Immer derselbe Zoom-Raum.</p>

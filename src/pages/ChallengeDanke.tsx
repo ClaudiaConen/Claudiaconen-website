@@ -1,3 +1,4 @@
+import type React from 'react';
 import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import Navigation from '../components/Navigation';
@@ -82,6 +83,7 @@ export default function ChallengeDanke() {
   return (
     <div className="cc-2027 min-h-screen bg-white text-[#13233F]">
       <SEO title="Du bist dabei" description="Deine nächsten Schritte in der 7-Tage-Challenge UNVERWECHSELBAR." path="/challenge/danke" noindex />
+      <style>{'.cc-faecher{transform:var(--ruhe)}.group:hover .cc-faecher,.group:focus-visible .cc-faecher{transform:var(--auf)}@media (prefers-reduced-motion:reduce){.cc-faecher{transition:none}}'}</style>
       <Navigation hell />
 
       {/* Kopf: "Du hast die Wahl – drei Wege" (Claudia, 03.12.2026 19:38): Challenge, Geschenk, Weg zum Autor - jeder Weg mit Bild
@@ -99,20 +101,47 @@ export default function ChallengeDanke() {
               <p className="mt-5 max-w-xl font-inter text-lg leading-relaxed text-[#13233F]/85">Dein Eintrag öffnet dir drei Wege. Nimm einen, zwei oder alle drei.</p>
             </div>
             <figure className="mx-auto hidden w-full max-w-[230px] overflow-hidden rounded-[16px] shadow-[0_24px_50px_-28px_rgba(19,35,63,0.6)] md:block">
-              <img src="/a27/p/ueber-claudia/erfahrung.webp" alt="Claudia Conen im dunkelblauen Blazer, lächelnd" width={900} height={1350} decoding="async" className="aspect-[4/5] w-full object-cover object-top" />
+              <img src="/a27/p/masterclass/claudia-blazer.webp" alt="Claudia Conen im hellen Blazer, lächelnd" decoding="async" className="aspect-[4/5] w-full object-cover object-top" />
             </figure>
           </div>
 
           <ol className="mt-10 grid list-none gap-5 p-0 md:grid-cols-3" aria-label="Drei Wege">
             {[
-              { nr: 1, kicker: 'Weg 1 · 7 Tage', titel: 'Deine Challenge', text: 'Öffnet sich am Montag, 7. Dezember, in deinem Mitgliederbereich. Dort liegt auch dein Zoom-Link: live um 7:30 oder 18:18 Uhr.', bild: '/challenge/sieben-workbooks.webp', alt: 'Die sieben Workbooks der Challenge', link: MITGLIEDER, knopf: 'Zum Mitgliederbereich', extern: false, gold: true },
-              { nr: 2, kicker: 'Weg 2 · Geschenk', titel: 'Dein Speaker-Kompendium', text: '34 Seiten zum Blättern und als PDF zum Herunterladen. Für deine nächste Rede, deinen nächsten Auftritt.', bild: '/challenge/danke-kompendium.webp', alt: 'Deckblatt des Speaker-Kompendiums', link: '/kompendium/', knopf: 'Kompendium öffnen', extern: true, gold: false },
+              { nr: 1, kicker: 'Weg 1 · 7 Stufen', titel: 'Deine Challenge', text: 'Sieben Tage, sieben Stufen. Öffnet sich am Montag, 7. Dezember, in deinem Mitgliederbereich. Dort liegt auch dein Zoom-Link: live um 7:30 oder 18:18 Uhr.', bild: '/challenge/sieben-workbooks.webp', alt: 'Die sieben Workbooks der Challenge', link: MITGLIEDER, knopf: 'Zum Mitgliederbereich', extern: false, gold: true },
+              { nr: 2, kicker: 'Weg 2 · Geschenk', titel: 'Dein Speaker-Kompendium', text: '34 Seiten zum Blättern und als PDF zum Herunterladen. Für deine nächste Rede, deinen nächsten Auftritt.', bild: '/challenge/danke-k01.webp', alt: 'Deckblatt des Speaker-Kompendiums', link: '/kompendium/', knopf: 'Kompendium öffnen', extern: true, gold: false },
               { nr: 3, kicker: 'Weg 3 · Buch 2027', titel: 'Dein Weg zum Autor', text: 'Dein Kapitel im Gemeinschaftsbuch „Nicht wegklickbar.“ Schau ins Buch und trag dich auf die Warteliste ein.', bild: '/challenge/danke-buch.webp', alt: 'Das Buch Nicht wegklickbar. Die Unverwechselbaren', link: 'https://claude.ai/artifact/EyyWkG8diF2ixuvQFELkJD', knopf: 'Zum Buch', extern: true, gold: false },
             ].map((w) => (
               <li key={w.nr} className={`flex flex-col overflow-hidden rounded-[16px] border bg-white ${w.gold ? 'border-2 border-[#C9A961] shadow-[0_18px_40px_-20px_rgba(201,169,97,0.8)]' : 'border-[#13233F]/[0.13] shadow-[0_18px_40px_-28px_rgba(19,35,63,0.45)]'}`}>
-                <a href={w.link} {...(w.extern ? { target: '_blank', rel: 'noopener noreferrer' } : {})} className="flex h-48 items-center justify-center bg-[#F5F5F7] p-4" tabIndex={-1} aria-hidden="true">
-                  <img src={w.bild} alt="" loading="eager" decoding="async" className="max-h-full w-auto max-w-full object-contain drop-shadow-[0_14px_18px_rgba(19,35,63,0.28)]" />
-                </a>
+                {w.nr === 1 ? (
+                  /* Die sieben Stufen als Treppe: Tag 1 unten links, Tag 7 oben rechts; Workbooks nur klein als Zeichen. */
+                  <a href={w.link} className="relative flex h-60 flex-col-reverse justify-start gap-[5px] border-b border-[#13233F]/[0.08] bg-white px-4 py-4" aria-label="Die sieben Stufen der Challenge">
+                    {TAGE.map((t, i) => (
+                      <span key={t.titel} className="flex items-center gap-2 rounded-full bg-[#F5F5F7] py-[3px] pl-[3px] pr-3 shadow-[0_4px_10px_-6px_rgba(19,35,63,0.45)]" style={{ marginLeft: `${i * 9}px`, width: 'fit-content', maxWidth: `calc(100% - ${i * 9}px)` }}>
+                        <b className={`grid h-[20px] w-[20px] flex-none place-items-center rounded-full font-montserrat text-[11px] font-extrabold text-[#13233F] ${GOLD}`}>{i + 1}</b>
+                        <span className="truncate font-montserrat text-[11.5px] font-bold text-[#13233F]">{t.titel}</span>
+                      </span>
+                    ))}
+                    <img src={w.bild} alt="" loading="eager" decoding="async" className="absolute bottom-3 right-3 h-9 w-auto opacity-90" />
+                  </a>
+                ) : w.nr === 2 ? (
+                  /* Fächer: Deckblatt vorn, drei helle Innenseiten dahinter; beim Darüberfahren/Antippen klappt er weiter auf. */
+                  <a href={w.link} target="_blank" rel="noopener noreferrer" className="group relative block h-60 overflow-hidden border-b border-[#13233F]/[0.08] bg-white" aria-label="Kompendium öffnen">
+                    {[
+                      { src: '/challenge/danke-k21.webp', ruhe: 'translate(48%,4%) rotate(13deg)', auf: 'translate(62%,3%) rotate(18deg)' },
+                      { src: '/challenge/danke-k13.webp', ruhe: 'translate(30%,2%) rotate(8deg)', auf: 'translate(38%,1%) rotate(11deg)' },
+                      { src: '/challenge/danke-k15.webp', ruhe: 'translate(12%,1%) rotate(3deg)', auf: 'translate(14%,0%) rotate(4deg)' },
+                      { src: '/challenge/danke-k01.webp', ruhe: 'translate(-30%,2%) rotate(-5deg)', auf: 'translate(-42%,3%) rotate(-8deg)' },
+                    ].map((b) => (
+                      <img key={b.src} src={b.src} alt="" loading="eager" decoding="async" width={360} height={509}
+                        className="cc-faecher absolute left-1/2 top-[14px] -ml-[71px] h-[200px] w-auto rounded-[3px] shadow-[0_14px_26px_-12px_rgba(19,35,63,0.45)] ring-1 ring-[#13233F]/10 transition-transform duration-500 ease-out"
+                        style={{ ['--ruhe' as string]: b.ruhe, ['--auf' as string]: b.auf } as React.CSSProperties} />
+                    ))}
+                  </a>
+                ) : (
+                  <a href={w.link} {...(w.extern ? { target: '_blank', rel: 'noopener noreferrer' } : {})} className="flex h-60 items-center justify-center border-b border-[#13233F]/[0.08] bg-white p-4" tabIndex={-1} aria-hidden="true">
+                    <img src={w.bild} alt="" loading="eager" decoding="async" className="max-h-full w-auto max-w-full object-contain drop-shadow-[0_14px_18px_rgba(19,35,63,0.28)]" />
+                  </a>
+                )}
                 <div className="flex flex-1 flex-col p-6">
                   <p className={`font-montserrat text-xs font-extrabold uppercase tracking-[0.2em] ${GOLD_TEXT}`}>{w.kicker}</p>
                   <h2 className="mt-2 font-montserrat text-xl font-extrabold">{w.titel}</h2>

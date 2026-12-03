@@ -5,67 +5,85 @@ import SEO from '../components/SEO';
 /**
  * Bestätigungsseite nach dem Eintragen ins Challenge-Formular (Double-Opt-in, Claudia 22.11.2026).
  * Erscheint SOFORT nach dem Absenden – die Teilnehmerin bekommt dann eine E-Mail und muss erst den
- * Link darin klicken. Danach landet sie auf /challenge/danke (die bleibt unverändert).
+ * Link darin klicken. Danach landet sie auf /challenge/danke.
+ * Optik am 03.12.2026 an die neue Danke-Seite angeglichen (Claudia: "Bitte passe die optisch an"):
+ * hell, Claudias helles Foto, Schritte auf Dunkelblau mit Goldschimmer, keine Emojis. Texte und Ablauf unverändert.
  * Hier stehen keine privaten Links (Zoom/Gruppen), aber die Seite soll nicht in die Suche – deshalb noindex.
  */
+
+const GOLD = 'bg-[linear-gradient(135deg,#C9A961,#F7E7CE_48%,#D4AF37)]';
+const SERIF = { fontFamily: "'Cormorant Garamond', Georgia, serif" };
 
 /** Die drei Schritte aus Claudias Text – fetter Kopf + optionaler Zusatz. */
 const SCHRITTE: { kopf: string; text?: string }[] = [
   { kopf: 'Öffne dein E-Mail-Postfach.' },
-  { kopf: 'Such die Mail von Claudia Conen', text: 'mit dem Betreff „Bitte bestätige deine Anmeldung zur 7-Tage-Challenge".' },
+  { kopf: 'Such die Mail von Claudia Conen', text: 'mit dem Betreff „Ein Klick noch: Bestätige deine Anmeldung zur Video-Challenge“.' },
   { kopf: 'Klick in der Mail auf „Ja, ich bin dabei“ – fertig!', text: 'Danach landest du automatisch auf der Dankeseite mit allen Infos (Mitgliederbereich, WhatsApp-Gruppe & Co.).' },
 ];
 
 export default function ChallengeBestaetigen() {
   return (
-    <div className="min-h-screen bg-[#13233F] text-pearl-white">
+    <div className="cc-2027 min-h-screen bg-white text-[#13233F]">
       <SEO
         title="Fast geschafft – bitte bestätige deine E-Mail"
         description="Nur noch ein Klick: Bestätige deine Anmeldung zur kostenfreien 7-Tage-Challenge in deinem Postfach."
         path="/challenge/bestaetigen"
         noindex
       />
-      <Navigation />
+      <Navigation hell />
 
-      <header className="relative overflow-hidden bg-[radial-gradient(ellipse_70%_60%_at_70%_10%,#2A4170_0%,#1A2B4C_45%,#13233F_100%)] pt-32 pb-14 text-center sm:pt-36 sm:pb-20">
-        <div className="mx-auto max-w-3xl px-6">
-          <p className="inline-flex items-center gap-3 font-montserrat text-xs font-extrabold uppercase tracking-[0.26em] text-[#C9A961]"><span className="h-px w-10 bg-[#C9A961]" />Fast geschafft<span className="h-px w-10 bg-[#C9A961]" /></p>
-          <div className="mx-auto mt-6 flex h-16 w-16 items-center justify-center rounded-full border border-[#C9A961]/50 bg-white/[0.06] text-3xl shadow-[0_14px_30px_-16px_rgba(0,0,0,0.8)]" aria-hidden>✉️</div>
-          <h1 className="mt-6 font-cormorant text-[32px] font-semibold leading-[1.08] tracking-[0.02em] sm:text-5xl" style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}>
-            Nur noch ein Klick –
-            <span className="mt-2 block bg-[linear-gradient(135deg,#C9A961,#F7E7CE_48%,#D4AF37)] bg-clip-text text-transparent">dann bist du bei der 7-Tage-Challenge dabei.</span>
-          </h1>
-          <p className="mx-auto mt-6 max-w-xl font-inter text-lg leading-relaxed text-pearl-white/85">
-            Wir haben dir gerade eine E-Mail geschickt. Darin ist ein Bestätigungs-Knopf. Erst wenn du darauf klickst, bist du wirklich angemeldet <span className="text-pearl-white/70">(so sind wir sicher, dass die Adresse wirklich dir gehört)</span>.
-          </p>
+      <header className="bg-white pt-32 pb-12 sm:pt-36 sm:pb-16">
+        <div className="mx-auto grid max-w-5xl items-center gap-10 px-6 md:grid-cols-[minmax(0,1fr)_220px] md:gap-14">
+          <div className="min-w-0">
+            <span aria-hidden="true" className={`block h-[3px] w-16 rounded-full ${GOLD}`} />
+            <p className="mt-5 flex items-center gap-3 font-montserrat text-xs font-extrabold uppercase tracking-[0.22em] sm:text-sm">
+              <span aria-hidden="true" className={`grid h-9 w-9 place-items-center rounded-full ${GOLD}`}>
+                <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="none" stroke="#13233F" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>
+              </span>
+              Fast geschafft
+            </p>
+            <h1 className="mt-4 font-montserrat text-[2.4rem] font-extrabold leading-[1.05] tracking-tight sm:text-6xl">
+              Nur noch ein Klick.
+              <span className="block text-[#A8894A]">Dann bist du dabei.</span>
+            </h1>
+            <p className="mt-6 max-w-xl font-inter text-lg leading-relaxed text-[#13233F]/85">
+              Wir haben dir gerade eine E-Mail geschickt. Darin ist ein Bestätigungs-Knopf. Erst wenn du darauf klickst, bist du wirklich angemeldet <span className="text-[#13233F]/65">(so sind wir sicher, dass die Adresse wirklich dir gehört)</span>.
+            </p>
+          </div>
+          <figure className="mx-auto hidden w-full max-w-[220px] overflow-hidden rounded-[16px] shadow-[0_24px_50px_-28px_rgba(19,35,63,0.6)] md:block">
+            <img src="/a27/p/masterclass/claudia-blazer.webp" alt="Claudia Conen im hellen Blazer, lächelnd" decoding="async" className="aspect-[4/5] w-full object-cover object-top" />
+          </figure>
         </div>
       </header>
 
-      <main className="mx-auto max-w-2xl px-6 pb-20">
-        <section className="rounded-[18px] border border-[#C9A961]/35 bg-[linear-gradient(180deg,#1E3257,#13233F)] p-7 sm:p-9">
-          <h2 className="font-montserrat text-sm font-extrabold uppercase tracking-[0.2em] text-[#C9A961]">So geht’s</h2>
-          <ol className="mt-5 grid list-none gap-5 p-0">
-            {SCHRITTE.map((s, i) => (
-              <li key={i} className="flex items-start gap-4">
-                <span aria-hidden className="mt-0.5 flex h-8 w-8 flex-none items-center justify-center rounded-full bg-[#C9A961] font-montserrat text-sm font-black text-midnight-blue">{i + 1}</span>
-                <p className="font-inter text-[15px] leading-relaxed text-pearl-white/90 sm:text-base">
-                  <span className="font-montserrat font-extrabold text-white">{s.kopf}</span>{s.text ? ' ' + s.text : ''}
-                </p>
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        <div className="mt-6 rounded-[14px] border border-[#C9A961]/25 bg-white/[0.04] p-5 text-center">
-          <p className="font-inter text-sm leading-relaxed text-pearl-white/80">
-            <b className="font-montserrat font-extrabold text-white">Keine Mail bekommen?</b> Schau bitte auch im Spam- oder Werbung-Ordner nach. Manchmal dauert es ein, zwei Minuten.
-          </p>
+      <section className="relative overflow-hidden bg-[#13233F] py-14 sm:py-16" aria-labelledby="so-gehts">
+        <span aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 h-[380px] w-[min(900px,120%)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(212,175,55,0.45),rgba(201,169,97,0.18)_55%,transparent)] blur-2xl" />
+        <div className="relative mx-auto max-w-2xl px-6">
+          <div className="rounded-[18px] bg-white p-7 shadow-[0_0_70px_-8px_rgba(212,175,55,0.65)] sm:p-9">
+            <h2 id="so-gehts" className="font-montserrat text-xs font-extrabold uppercase tracking-[0.2em] text-[#A8894A]">So geht’s</h2>
+            <ol className="mt-5 grid list-none gap-5 p-0">
+              {SCHRITTE.map((s, i) => (
+                <li key={i} className="flex items-start gap-4">
+                  <span aria-hidden className={`mt-0.5 flex h-9 w-9 flex-none items-center justify-center rounded-full font-montserrat text-sm font-black text-[#13233F] ${GOLD}`}>{i + 1}</span>
+                  <p className="font-inter text-[15px] leading-relaxed text-[#13233F]/80 sm:text-base">
+                    <span className="font-montserrat font-extrabold text-[#13233F]">{s.kopf}</span>{s.text ? ' ' + s.text : ''}
+                  </p>
+                </li>
+              ))}
+            </ol>
+            <p className="mt-7 rounded-[12px] bg-[#F5F5F7] p-4 text-center font-inter text-sm leading-relaxed text-[#13233F]/80">
+              <b className="font-montserrat font-extrabold text-[#13233F]">Keine Mail bekommen?</b> Schau bitte auch im Spam- oder Werbung-Ordner nach. Manchmal dauert es ein, zwei Minuten.
+            </p>
+          </div>
         </div>
+      </section>
 
-        <p className="mt-10 text-center font-cormorant text-2xl italic text-[#F7E7CE] sm:text-3xl" style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}>
-          Die Challenge startet am 7. Dezember 2026. Wir freuen uns auf dich! 💛
+      <section className="bg-white py-12 text-center sm:py-16">
+        <p className="mx-auto max-w-2xl px-6 font-cormorant text-2xl italic sm:text-3xl" style={SERIF}>
+          Die Challenge startet am Montag, 7. Dezember, um <b className="font-semibold not-italic text-[#A8894A]">18:18 Uhr</b>. Wir freuen uns auf dich.
         </p>
-      </main>
+        <p className="mt-2 font-montserrat text-sm font-bold text-[#A8894A]">Claudia</p>
+      </section>
 
       <Footer />
     </div>

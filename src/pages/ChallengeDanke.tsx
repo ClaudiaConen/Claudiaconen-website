@@ -34,7 +34,7 @@ const PLUS_INHALT = [
 const TAGE = [
   { titel: 'Deine Kernbotschaft', datum: 'Mo., 7. Dez.', text: 'Positionierung in einem Satz', live: true },
   { titel: 'Die Zielgruppenbrille', datum: 'Di., 8. Dez.', text: 'Dein Video mit Kundenaugen', feedback: true },
-  { titel: 'Raus aus der Redeangst', datum: 'Mi., 9. Dez.', text: 'Auch vor der Kamera: Stand, Atem, Hände', live: true },
+  { titel: 'Rein in die Selbstsicherheit', datum: 'Mi., 9. Dez.', text: 'Perfektion ist klickbar. Deine Persönlichkeit weckt Vertrauen.', live: true },
   { titel: 'Deine Stimme', datum: 'Do., 10. Dez.', text: 'Betonung und Pausen' },
   { titel: 'Storytelling', datum: 'Fr., 11. Dez.', text: 'Der Kunde ist der Held' },
   { titel: 'Wie Kunden entscheiden', datum: 'Mo., 14. Dez.', text: 'Zuhören und Call to Action', live: true, feedback: true },
@@ -198,7 +198,7 @@ export default function ChallengeDanke() {
       {/* Weg 2 und 3 nach den Zugangsdaten (Claudia, 03.12.2026 20:27). */}
       <section className="bg-white py-14 sm:py-16" aria-label="Dein Geschenk und deine Möglichkeit">
         <div className="mx-auto max-w-6xl px-6">
-          <Kicker text="Außerdem für dich" />
+          <Kicker text="Dein Bonus" />
           <h2 className="mt-4 font-montserrat text-3xl font-extrabold leading-tight sm:text-4xl">Dein Geschenk und deine Möglichkeit.</h2>
           <ol className="mt-8 grid list-none gap-5 p-0 md:grid-cols-2" aria-label="Weg 2 und 3">
             {[

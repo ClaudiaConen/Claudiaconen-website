@@ -21,7 +21,7 @@ export default function ChallengePlusDanke() {
   return (
     <div className="min-h-screen bg-[#13233F] text-pearl-white">
       <SEO title="Dein Komplett-Paket ist da" description="Vielen Dank – dein Unverwechselbar-PLUS-Paket ist bestätigt." path="/challenge/plus-danke" noindex />
-      <Navigation />
+      <Navigation hell nurAnfragen />
 
       <header className="relative overflow-hidden bg-[radial-gradient(ellipse_70%_60%_at_70%_10%,#2A4170_0%,#1A2B4C_45%,#13233F_100%)] pt-32 pb-14 text-center sm:pt-36 sm:pb-20">
         <div className="mx-auto max-w-3xl px-6">

@@ -30,7 +30,7 @@ export default function ChallengeBestaetigen() {
         path="/challenge/bestaetigen"
         noindex
       />
-      <Navigation hell />
+      <Navigation hell nurAnfragen />
 
       <header className="bg-white pt-32 pb-12 sm:pt-36 sm:pb-16">
         <div className="mx-auto grid max-w-5xl items-center gap-10 px-6 md:grid-cols-[minmax(0,1fr)_220px] md:gap-14">

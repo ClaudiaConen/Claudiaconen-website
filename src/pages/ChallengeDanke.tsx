@@ -84,7 +84,7 @@ export default function ChallengeDanke() {
     <div className="cc-2027 min-h-screen bg-white text-[#13233F]">
       <SEO title="Du bist dabei" description="Deine nächsten Schritte in der 7-Tage-Challenge UNVERWECHSELBAR." path="/challenge/danke" noindex />
       <style>{'@keyframes cc-sinken{0%,100%{transform:translateY(-3px)}50%{transform:translateY(5px)}}.cc-pfeil{animation:cc-sinken 2.4s ease-in-out infinite}@media (prefers-reduced-motion:reduce){.cc-pfeil{animation:none}}.cc-faecher{transform:var(--ruhe)}.group:hover .cc-faecher,.group:focus-visible .cc-faecher{transform:var(--auf)}@media (prefers-reduced-motion:reduce){.cc-faecher{transition:none}}'}</style>
-      <Navigation hell />
+      <Navigation hell nurAnfragen />
 
       {/* Kopf (Claudia, 03.12.2026 23:03): klare Bestätigung statt "Du hast die Wahl", Bonus als Dankeschön weiter unten. Vorher: drei Wege (19:38): Challenge, Geschenk, Weg zum Autor - jeder Weg mit Bild
           und Link. Die Challenge öffnet sich am 7. Dezember im Mitgliederbereich, dort liegt auch der Zoom-Link. */}

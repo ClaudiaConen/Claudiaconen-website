@@ -80,7 +80,7 @@ export default function ChallengeBestaetigen() {
 
       <section className="bg-white py-12 text-center sm:py-16">
         <p className="mx-auto max-w-2xl px-6 font-cormorant text-2xl italic sm:text-3xl" style={SERIF}>
-          Die Challenge startet am Montag, 18. Januar 2027, um <b className="font-semibold not-italic text-[#A8894A]">18:18 Uhr</b>. Wir freuen uns auf dich.
+          Die Challenge startet am Montag, 7. Dezember, um <b className="font-semibold not-italic text-[#A8894A]">18:18 Uhr</b>. Wir freuen uns auf dich.
         </p>
         <p className="mt-2 font-montserrat text-sm font-bold text-[#A8894A]">Claudia</p>
       </section>

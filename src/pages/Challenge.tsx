@@ -18,7 +18,7 @@ import { CN_CSS, CN_HTML, CN_JS, CN_FRAGEN } from '../data/challengeSeite';
  */
 
 const PFAD = '/challenge';
-const START = new Date(2026, 11, 7); // Montag, 07.12.2026
+const START = new Date(2027, 0, 18); // Montag, 18.01.2027
 
 export default function Challenge() {
   const [platz, setPlatz] = useState<HTMLElement | null>(null);
@@ -52,8 +52,8 @@ export default function Challenge() {
         '@type': 'Event',
         name: '7-Tage-Video-Challenge – 7 Tage für deine Wirkungskraft',
         description: 'Kostenfreie 7-Tage-Video-Challenge mit Claudia Conen: freiwillig 30 Minuten am Tag, 1 Minute Video, live im Zoom um 18:18 Uhr, persönlicher Wirkungscheck an Tag 2 und 6. Geschenk: das Speaker-Kompendium.',
-        startDate: '2026-12-07T18:18:00+01:00',
-        endDate: '2026-12-14T20:00:00+01:00',
+        startDate: '2027-01-18T18:18:00+01:00',
+        endDate: '2027-01-25T20:00:00+01:00',
         eventStatus: 'https://schema.org/EventScheduled',
         eventAttendanceMode: 'https://schema.org/OnlineEventAttendanceMode',
         location: { '@type': 'VirtualLocation', url },
@@ -71,7 +71,7 @@ export default function Challenge() {
     <div className="min-h-screen bg-white">
       <SEO
         title="7 Tage für deine Wirkungskraft – die Video-Challenge"
-        description="Kostenfreie 7-Tage-Video-Challenge mit Claudia Conen: Start Mo., 7. Dezember, live im Zoom um 18:18 Uhr, 1 Minute Video am Tag, persönlicher Wirkungscheck an Tag 2 und 6. Geschenk: dein Speaker-Kompendium."
+        description="Kostenfreie 7-Tage-Video-Challenge mit Claudia Conen: Start Mo., 18. Januar 2027, live im Zoom um 18:18 Uhr, 1 Minute Video am Tag, persönlicher Wirkungscheck an Tag 2 und 6. Geschenk: dein Speaker-Kompendium."
         path={PFAD}
         ogImage="https://claudiaconen.com/a27/og/og-challenge-v2.jpg"
       />

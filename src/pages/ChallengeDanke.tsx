@@ -32,12 +32,12 @@ const PLUS_INHALT = [
 ];
 /** Die sieben Tage wie in den Mails und im Event-Bild (Claudia, 22.11.2026); Icons von der Challenge-Seite. */
 const TAGE = [
-  { titel: 'Deine Kernbotschaft', datum: 'Mo., 7. Dez.', text: 'Positionierung in einem Satz', live: true },
-  { titel: 'Die Zielgruppenbrille', datum: 'Di., 8. Dez.', text: 'Dein Video mit Kundenaugen', feedback: true },
-  { titel: 'Rein in die Selbstsicherheit', datum: 'Mi., 9. Dez.', text: 'Perfektion ist klickbar. Deine Persönlichkeit weckt Vertrauen.', live: true },
-  { titel: 'Deine Stimme', datum: 'Do., 10. Dez.', text: 'Betonung und Pausen' },
-  { titel: 'Storytelling', datum: 'Fr., 11. Dez.', text: 'Der Kunde ist der Held' },
-  { titel: 'Wie Kunden entscheiden', datum: 'Mo., 14. Dez.', text: 'Zuhören und Call to Action', live: true, feedback: true },
+  { titel: 'Deine Kernbotschaft', datum: 'Mo., 18. Jan.', text: 'Positionierung in einem Satz', live: true },
+  { titel: 'Die Zielgruppenbrille', datum: 'Di., 19. Jan.', text: 'Dein Video mit Kundenaugen', feedback: true },
+  { titel: 'Rein in die Selbstsicherheit', datum: 'Mi., 20. Jan.', text: 'Perfektion ist klickbar. Deine Persönlichkeit weckt Vertrauen.', live: true },
+  { titel: 'Deine Stimme', datum: 'Do., 21. Jan.', text: 'Betonung und Pausen' },
+  { titel: 'Storytelling', datum: 'Fr., 22. Jan.', text: 'Der Kunde ist der Held' },
+  { titel: 'Wie Kunden entscheiden', datum: 'Mo., 25. Jan.', text: 'Zuhören und Call to Action', live: true, feedback: true },
   { titel: 'Dein Elevator Pitch', datum: 'Di., 15. Dez.', text: 'Alles in drei Sätzen' },
 ].map((t, i) => ({ ...t, icon: TAGE_DATEN[i]?.icon ?? 'schritt-1' }));
 
@@ -87,7 +87,7 @@ export default function ChallengeDanke() {
       <Navigation hell nurAnfragen />
 
       {/* Kopf (Claudia, 03.12.2026 23:03): klare Bestätigung statt "Du hast die Wahl", Bonus als Dankeschön weiter unten. Vorher: drei Wege (19:38): Challenge, Geschenk, Weg zum Autor - jeder Weg mit Bild
-          und Link. Die Challenge öffnet sich am 7. Dezember im Mitgliederbereich, dort liegt auch der Zoom-Link. */}
+          und Link. Die Challenge öffnet sich am 18. Januar im Mitgliederbereich, dort liegt auch der Zoom-Link. */}
       <header className="bg-white pt-32 pb-14 sm:pt-36 sm:pb-20">
         <div className="mx-auto max-w-6xl px-6">
           <div className="grid items-center gap-8 md:grid-cols-[minmax(0,1fr)_230px] md:gap-14">
@@ -96,7 +96,7 @@ export default function ChallengeDanke() {
               <p className="mt-5 font-montserrat text-xs font-extrabold uppercase tracking-[0.22em] sm:text-sm">7 Tage UNVERWECHSELBAR · kostenfrei</p>
               <h1 className="mt-3 font-montserrat text-[2.5rem] font-extrabold leading-[1.04] tracking-tight sm:text-6xl">
                 Du bist dabei{name ? `, ${name}` : ''}.
-                <span className="block text-[#A8894A]">Deine 7&nbsp;Tage beginnen am 7.&nbsp;Dezember.</span>
+                <span className="block text-[#A8894A]">Deine 7&nbsp;Tage beginnen am 18.&nbsp;Januar.</span>
               </h1>
               <p className="mt-5 max-w-xl font-inter text-lg leading-relaxed text-[#13233F]/85">Hier findest du alles, was du jetzt brauchst. Und weiter unten wartet ein Geschenk auf dich.</p>
               {/* Geschenk mit langsam wanderndem Pfeil zum Bonus weiter unten (Claudia, 03.12.2026 20:34). */}
@@ -117,7 +117,7 @@ export default function ChallengeDanke() {
               <div className="flex flex-col">
                 <p className={`font-montserrat text-xs font-extrabold uppercase tracking-[0.2em] ${GOLD_TEXT}`}>Deine Challenge · 7 Schritte</p>
                 <h2 id="weg1-titel" className="mt-2 font-montserrat text-2xl font-extrabold leading-tight">Deine Challenge</h2>
-                <p className="mt-2 flex-1 font-inter text-[15px] leading-relaxed text-[#13233F]/80">Öffnet sich am Montag, 7. Dezember, in deinem Mitgliederbereich. Dort liegt auch dein Zoom-Link: live um <b className="font-extrabold text-[#13233F]">18:18 Uhr</b>.</p>
+                <p className="mt-2 flex-1 font-inter text-[15px] leading-relaxed text-[#13233F]/80">Öffnet sich am Montag, 18. Januar, in deinem Mitgliederbereich. Dort liegt auch dein Zoom-Link: live um <b className="font-extrabold text-[#13233F]">18:18 Uhr</b>.</p>
                 <a href={MITGLIEDER} className={`mt-5 inline-flex items-center justify-center whitespace-nowrap rounded-full px-6 py-3.5 font-montserrat text-sm font-bold text-[#13233F] ${GOLD}`}>Zum Mitgliederbereich →</a>
               </div>
               <ol className="grid list-none grid-cols-1 gap-2 p-0 sm:grid-cols-7 sm:items-end sm:gap-2" aria-label="Die sieben Schritte">
@@ -162,11 +162,11 @@ export default function ChallengeDanke() {
               <h3 className="mt-2 font-montserrat text-xl font-extrabold">Speichere den Zoom-Link</h3>
               <div className="mt-4 grid grid-cols-3 gap-2.5">
                 {[
-                  { tag: 'Montag', nr: '7', was: 'Auftakt' },
-                  { tag: 'Mittwoch', nr: '9', was: 'Halbzeit' },
-                  { tag: 'Montag', nr: '14', was: 'Abschluss' },
+                  { tag: 'Montag', nr: '18', was: 'Auftakt' },
+                  { tag: 'Mittwoch', nr: '20', was: 'Halbzeit' },
+                  { tag: 'Montag', nr: '25', was: 'Abschluss' },
                 ].map((t) => (
-                  <a key={t.nr} href={ZOOM} target="_blank" rel="noopener noreferrer" aria-label={`${t.tag}, ${t.nr}. Dezember, 18:18 Uhr, ${t.was} im Zoom`}
+                  <a key={t.nr} href={ZOOM} target="_blank" rel="noopener noreferrer" aria-label={`${t.tag}, ${t.nr}. Januar, 18:18 Uhr, ${t.was} im Zoom`}
                     className="overflow-hidden rounded-[10px] border border-[#13233F]/15 bg-white text-center shadow-[0_10px_22px_-16px_rgba(19,35,63,0.6)] transition-transform hover:-translate-y-0.5">
                     <span className="block bg-[#13233F] py-1 font-montserrat text-[10px] font-bold uppercase tracking-[0.14em] text-white">{t.tag}</span>
                     <span className="block pt-1.5 font-montserrat text-[28px] font-extrabold leading-none text-[#13233F]">{t.nr}</span>
@@ -208,7 +208,7 @@ export default function ChallengeDanke() {
           <h2 className="mt-4 font-montserrat text-3xl font-extrabold leading-tight sm:text-4xl">Dein Geschenk und deine Möglichkeit.</h2>
           <ol className="mt-8 grid list-none gap-5 p-0 md:grid-cols-2" aria-label="Weg 2 und 3">
             {[
-              { nr: 1, kicker: 'Weg 1 · 7 Stufen', titel: 'Deine Challenge', text: 'Sieben Tage, sieben Stufen. Öffnet sich am Montag, 7. Dezember, in deinem Mitgliederbereich. Dort liegt auch dein Zoom-Link: live um 18:18 Uhr.', bild: '/challenge/sieben-workbooks.webp', alt: 'Die sieben Workbooks der Challenge', link: MITGLIEDER, knopf: 'Zum Mitgliederbereich', extern: false, gold: true },
+              { nr: 1, kicker: 'Weg 1 · 7 Stufen', titel: 'Deine Challenge', text: 'Sieben Tage, sieben Stufen. Öffnet sich am Montag, 18. Januar, in deinem Mitgliederbereich. Dort liegt auch dein Zoom-Link: live um 18:18 Uhr.', bild: '/challenge/sieben-workbooks.webp', alt: 'Die sieben Workbooks der Challenge', link: MITGLIEDER, knopf: 'Zum Mitgliederbereich', extern: false, gold: true },
               { nr: 2, kicker: 'Dein Geschenk', titel: 'Dein Speaker-Kompendium', text: '34 Seiten zum Blättern und als PDF zum Herunterladen. Für deine nächste Rede, deinen nächsten Auftritt.', bild: '/challenge/danke-k01.webp', alt: 'Deckblatt des Speaker-Kompendiums', link: '/kompendium/', knopf: 'Kompendium öffnen', extern: true, gold: false },
               { nr: 3, kicker: 'Deine Möglichkeit', titel: 'Dein Weg zum Autor', text: 'Dein Kapitel im Gemeinschaftsbuch „Nicht wegklickbar.“, veröffentlicht 2027. Schau ins Buch und trag dich auf die Warteliste ein.', bild: '/challenge/danke-buch.webp', alt: 'Das Buch Nicht wegklickbar. Die Unverwechselbaren', link: 'https://claude.ai/artifact/EyyWkG8diF2ixuvQFELkJD', knopf: 'Zum Buch', extern: true, gold: false },
             ].filter((w) => w.nr !== 1).map((w) => (

@@ -15,7 +15,7 @@ const SAETZE = [
   '7-Tage-Video-Challenge',
   'Zeig dich. Sei dabei.',
   'Jeden Tag eine Aufgabe · 30 Minuten · Feedback in der Gruppe',
-  'Start: Montag, 7. Dezember',
+  'Start: Montag, 18. Januar 2027',
   'Kostenfrei mitmachen – klick hier',
 ];
 

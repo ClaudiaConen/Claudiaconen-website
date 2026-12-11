@@ -57,7 +57,7 @@ export default function Challenge() {
         eventStatus: 'https://schema.org/EventScheduled',
         eventAttendanceMode: 'https://schema.org/OnlineEventAttendanceMode',
         location: { '@type': 'VirtualLocation', url },
-        image: 'https://claudiaconen.com/a27/og/og-challenge-v2.jpg',
+        image: 'https://claudiaconen.com/a27/og/og-challenge-v3.jpg',
         organizer: { '@id': 'https://claudiaconen.com/#claudia' },
         performer: { '@id': 'https://claudiaconen.com/#claudia' },
         offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR', availability: 'https://schema.org/InStock', url: url + '#anmelden' },
@@ -73,7 +73,7 @@ export default function Challenge() {
         title="7 Tage für deine Wirkungskraft – die Video-Challenge"
         description="Kostenfreie 7-Tage-Video-Challenge mit Claudia Conen: Start Mo., 18. Januar 2027, live im Zoom um 18:18 Uhr, 1 Minute Video am Tag, persönlicher Wirkungscheck an Tag 2 und 6. Geschenk: dein Speaker-Kompendium."
         path={PFAD}
-        ogImage="https://claudiaconen.com/a27/og/og-challenge-v2.jpg"
+        ogImage="https://claudiaconen.com/a27/og/og-challenge-v3.jpg"
       />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(strukturierteDaten) }} />
       <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;1,600&display=swap" />

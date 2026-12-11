@@ -27,7 +27,7 @@ export default function ChallengeBestaetigen() {
   return (
     <div className="cc-2027 min-h-screen bg-white text-[#13233F]">
       <SEO
-        title="Fast geschafft – bitte bestätige deine E-Mail"
+        title="Fast geschafft: Bitte bestätige deine E-Mail"
         description="Nur noch ein Klick: Bestätige deine Anmeldung zur kostenfreien 7-Tage-Challenge in deinem Postfach."
         path="/challenge/bestaetigen"
         noindex

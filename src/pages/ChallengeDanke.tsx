@@ -77,7 +77,7 @@ export default function ChallengeDanke() {
         <div className="mx-auto max-w-6xl px-6">
           <Kicker text="Dein Bonus" />
           <h2 className="mt-4 font-montserrat text-3xl font-extrabold leading-tight sm:text-4xl">Dein Geschenk und deine Möglichkeit.</h2>
-          <ol className="mt-8 grid list-none gap-5 p-0 md:grid-cols-2" aria-label="Weg 2 und 3">
+          <ol className="mt-8 grid list-none gap-5 p-0 md:grid-cols-2" aria-label="Geschenk und Buch">
             {[
               { nr: 2, kicker: 'Dein Geschenk', titel: 'Dein Speaker-Kompendium', text: '34 Seiten zum Blättern und als PDF zum Herunterladen. Für deine nächste Rede, deinen nächsten Auftritt.', bild: '/challenge/danke-k01.webp', alt: 'Deckblatt des Speaker-Kompendiums', link: '/kompendium/', knopf: 'Kompendium öffnen', extern: true, gold: false },
               { nr: 3, kicker: 'Deine Möglichkeit', titel: 'Dein Weg zum Autor', text: 'Dein Kapitel im Gemeinschaftsbuch „Nicht wegklickbar.“, veröffentlicht 2027. Schau ins Buch und trag dich auf die Warteliste ein.', bild: '/challenge/danke-buch.webp', alt: 'Das Buch Nicht wegklickbar. Die Unverwechselbaren', link: 'https://claude.ai/artifact/EyyWkG8diF2ixuvQFELkJD', knopf: 'Zum Buch', extern: true, gold: false },

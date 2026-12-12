@@ -54,7 +54,7 @@ export default function ChallengeDanke() {
               <p className="mt-5 max-w-xl font-inter text-lg leading-relaxed text-[#13233F]/85">
                 Deine Mail mit allen Zugängen ist unterwegs. Dein Kompendium liegt schon in deinem Mitgliederbereich.
               </p>
-              <p className="mt-2 max-w-xl font-inter text-lg leading-relaxed text-[#13233F]/85">Fang gleich an, mit einem einzigen Satz.</p>
+              <p className="mt-6 max-w-xl font-montserrat text-xl font-extrabold leading-snug text-[#13233F]">Fang gleich an, mit einem einzigen Satz.</p>
             </div>
             <figure className="mx-auto hidden w-full max-w-[230px] overflow-hidden rounded-[16px] shadow-[0_24px_50px_-28px_rgba(19,35,63,0.6)] md:block">
               <img src="/a27/p/masterclass/claudia-blazer.webp" alt="Claudia Conen im hellen Blazer, lächelnd" decoding="async" className="aspect-[4/5] w-full object-cover object-top" />

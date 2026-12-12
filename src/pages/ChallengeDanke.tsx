@@ -64,7 +64,7 @@ export default function ChallengeDanke() {
           {/* Der Handgriff für heute (v6) – als goldgerahmte Karte, damit er sofort ins Auge fällt. */}
           <section aria-label="Der Handgriff für heute" className="mt-10 rounded-[16px] border-2 border-[#C9A961] bg-white p-6 shadow-[0_18px_40px_-22px_rgba(201,169,97,0.8)] sm:p-8">
             <p className="font-inter text-[17px] leading-relaxed text-[#13233F]/85">
-              <b className="font-montserrat font-extrabold text-[#13233F]">Der Handgriff für heute:</b> Schreib auf, was du antwortest, wenn dich jemand fragt: „Und was machst du?“ Lies ihn morgen laut. Hörst du dich darin?
+              Der Handgriff für heute: Schreib auf, was du antwortest, wenn dich jemand fragt: „Und was machst du?“<br />Lies ihn morgen laut. Hörst du dich darin?
             </p>
             <p className="mt-4 font-inter text-[17px] leading-relaxed text-[#13233F]/85">Das ist Tag 1 der Challenge: deine Kernbotschaft. Sechs weitere Tage warten auf dich.</p>
             <a href={MITGLIEDER} className={`mt-6 inline-flex items-center justify-center rounded-full px-7 py-3.5 font-montserrat text-sm font-bold text-[#13233F] ${GOLD}`}>Zu meinem Mitgliederbereich</a>

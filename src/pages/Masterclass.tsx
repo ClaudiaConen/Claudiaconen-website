@@ -16,17 +16,36 @@ import { START_LABEL, START2_LABEL, FRUEH, ABEND, TERMINE, TERMINE2, SCHRITTE, B
  * zwischen den Terminen inkl. finaler 1:1-Uebungsstunde. Gemeinsame Daten in ../data/masterclassDaten.
  * Dankesseite: ../pages/MasterclassDanke (Route /masterclass/danke).
  *
- * Preis aktuell 497 € zzgl. MwSt. (Stripe-Produkt ohne Promo-Code, 04.11.2026; regulaer 797 €). Kauf ueber KAUF_LINK,
- * Ratenzahlung ueber Klarna im Checkout. Spaeter zurueck auf 797 €: PREIS = REGULAER und KAUF_LINK tauschen.
+ * Preis bis 31.12.2026 497 € zzgl. MwSt. (Fruehbucher, Stripe-Produkt ohne Promo-Code, 04.11.2026), ab 01.01.2027
+ * regulaer 797 €. Die Umschaltung passiert automatisch per Datum (FRIST_ENDE, Europe/Berlin) - siehe unten.
+ * Ratenzahlung ueber Klarna im Checkout.
  */
 
 const PFAD = '/masterclass';
 
 /** Preise (Auftraggeber, 28.10.2026): Fruehbucher 497 €, regulaer 797 €, zzgl. MwSt. Fruehbucher bis 12.11.2026. */
 const REGULAER = 797;
-/** Aktueller Preis im Stripe-Link (Auftraggeber 04.11.2026: neues Produkt fuer 497 €, kein Gutscheincode mehr). */
-const PREIS = 497;
-/** Frist fuer den Aktionspreis (Auftraggeber 18.11.2026: "497 noch 48 Stunden laenger"). */
+/** Fruehbucherpreis im Stripe-Link (Auftraggeber 04.11.2026: neues Produkt fuer 497 €, kein Gutscheincode mehr). */
+const FRUEHBUCHER = 497;
+/** Fruehbucherfrist (Claudia, Discord 17.12.2026: "497 € zzgl. MwSt. gilt bis 31. Dezember 2026").
+ *  Ende = 01.01.2027 00:00 Uhr Europe/Berlin (MEZ, UTC+1) = 2026-12-31T23:00:00Z. Ab dann zeigt die Seite im Browser
+ *  automatisch 797 € ohne Frist-Hinweis. Achtung: das vorgerenderte HTML (scripts/vorrendern.mjs) zeigt den Stand zum
+ *  Bauzeitpunkt - nach dem 01.01.2027 einmal neu bauen (Leer-Commit reicht), damit auch Crawler 797 € sehen. */
+const FRIST_ENDE = Date.parse('2026-12-31T23:00:00Z');
+const FRIST_TEXT = 'nur bis 31.12.';
+/** ?jetzt=2027-01-01T00:30:00%2B01:00 simuliert einen Zeitpunkt (nur zum Pruefen der Umschaltung). */
+function jetztMs(): number {
+  if (typeof window !== 'undefined') {
+    const t = new URLSearchParams(window.location.search).get('jetzt');
+    const ms = t ? Date.parse(t) : NaN;
+    if (!Number.isNaN(ms)) return ms;
+  }
+  return Date.now();
+}
+const istFruehbucher = (ms: number = jetztMs()) => ms < FRIST_ENDE;
+const FRUEH_AKTIV = istFruehbucher();
+/** Aktueller Preis: bis zur Frist 497 €, danach 797 €. */
+const PREIS = FRUEH_AKTIV ? FRUEHBUCHER : REGULAER;
 const EURO = (n: number) => n.toLocaleString('de-DE', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 }) + ' €';
 const BRUTTO = (n: number) => EURO(Math.round(n * 119) / 100);
 
@@ -34,7 +53,13 @@ const BRUTTO = (n: number) => EURO(Math.round(n * 119) / 100);
  *  sofort den vollen Betrag). Der Rabatt-Code WIRKUNG7 (-300 €) steht BEWUSST NICHT auf der Seite: Claudia gibt ihn nur
  *  den Challenge-Teilnehmern persoenlich am letzten Challenge-Tag (Gabi 31.10.2026); im Stripe-Checkout gibt es dafuer
  *  das Feld "Code hinzufuegen". */
-const KAUF_LINK = 'https://buy.stripe.com/dRm6oHgaA3mo5A4cLK3oA03';
+const FRUEH_LINK = 'https://buy.stripe.com/dRm6oHgaA3mo5A4cLK3oA03';
+/** Stripe-Link fuer den regulaeren Preis 797 €. OFFEN (17.12.2026): Der fruehere 797-€-Link
+ *  (https://buy.stripe.com/9B600j5vWaOQd2w3ba3oA00, 31.10.2026) ist in Stripe DEAKTIVIERT ("The link is no longer
+ *  active"). Sobald Claudia ihn reaktiviert oder einen neuen 797-€-Link anlegt, hier eintragen. Bis dahin bleibt der
+ *  funktionierende Fruehbucher-Link aktiv, damit der Kauf nie ins Leere laeuft. */
+const REGULAER_LINK = '';
+const KAUF_LINK = FRUEH_AKTIV || !REGULAER_LINK ? FRUEH_LINK : REGULAER_LINK;
 const GESPRAECH = '/buchen/erstgespraech';
 
 /** Dein Ergebnis nach vier Wochen - wortgleich vom Auftraggeber (02.11.2026). */
@@ -567,7 +592,7 @@ export default function Masterclass() {
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
           <div className="min-w-0">
             <p className="truncate font-montserrat text-sm font-extrabold text-midnight-blue sm:text-base">UNVERWECHSELBAR · nächster Start {START2_LABEL.replace('Donnerstag, ', '')}</p>
-            <p className="truncate font-inter text-xs text-midnight-blue/70 sm:text-[13px]"><b className="font-bold text-midnight-blue">{EURO(PREIS)}</b>{PREIS < REGULAER && <> <span className="line-through decoration-[#9B2C1F] decoration-[1.5px]">{EURO(REGULAER)}</span></>} zzgl. MwSt.{PREIS < REGULAER && <> · <b className="font-bold text-midnight-blue">nur bis Fr 20.11.</b></>} · Ratenzahlung möglich · kleine Gruppen</p>
+            <p className="truncate font-inter text-xs text-midnight-blue/70 sm:text-[13px]"><b className="font-bold text-midnight-blue">{EURO(PREIS)}</b>{PREIS < REGULAER && <> <span className="line-through decoration-[#9B2C1F] decoration-[1.5px]">{EURO(REGULAER)}</span></>} zzgl. MwSt.{PREIS < REGULAER && <> · <b className="font-bold text-midnight-blue">{FRIST_TEXT}</b></>} · Ratenzahlung möglich · kleine Gruppen</p>
           </div>
           <a href={KAUF_LINK} className={`${GOLD} inline-flex flex-none items-center gap-2 rounded-full px-5 py-3 font-montserrat text-sm font-extrabold text-midnight-blue shadow-[0_8px_18px_-10px_rgba(19,35,63,0.5)] sm:px-7 sm:text-base`} tabIndex={leiste ? 0 : -1}>Platz sichern →</a>
         </div>

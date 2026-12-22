@@ -116,7 +116,7 @@ const FRAGEN: [string, string][] = [
   ['Wie viele Plätze gibt es?', 'Im November höchstens 9 Personen pro Gruppe, im Januar höchstens 12. Darum laufen alle Termine live, und jede und jeder kommt dran.'],
   ['Ich bin vor der Kamera unsicher oder habe Redeangst. Ist das trotzdem etwas für mich?', 'Ja, gerade dann. Lampenfieber wird kleiner durch Üben, nicht durch Warten. Du lernst nicht, jemand anderes zu werden – du findest deinen eigenen, sicheren Weg.'],
   ['Kann ich in Raten zahlen?', 'Ja. Im Bezahlfenster kannst du neben der Einmalzahlung auch Klarna wählen und bequem in Raten zahlen.'],
-  ['Ich habe noch eine Frage. Wen kann ich fragen?', 'Mich direkt. Ruf mich an unter +49 160 93102073 oder vereinbare ein kostenloses Kennenlernen.'],
+  ['Ich habe noch eine Frage. Wen kann ich fragen?', 'Mich direkt. Schreib mir auf WhatsApp unter +49 160 93102073 oder vereinbare ein kostenloses Kennenlernen.'],
 ];
 
 function Kicker({ text, hell }: { text: string; hell?: boolean }) {
@@ -556,7 +556,7 @@ export default function Masterclass() {
             </div>
             <p className="mt-4 font-inter text-sm text-midnight-blue/75">Sichere Bezahlung über Stripe.</p>
             <p className="mt-6 font-inter text-[15px] text-midnight-blue/80">
-              Du hast Fragen? <a href="tel:+4916093102073" className="font-bold underline decoration-[#C9A961] decoration-2 underline-offset-4 hover:text-royal-navy">Dann ruf mich an.</a>
+              Du hast Fragen? <a href="https://wa.me/4916093102073" target="_blank" rel="noopener noreferrer" className="font-bold underline decoration-[#C9A961] decoration-2 underline-offset-4 hover:text-royal-navy">Schreib mir auf WhatsApp.</a>
             </p>
           </div>
           <p className="mx-auto mt-12 max-w-3xl text-center font-montserrat text-xl font-extrabold leading-relaxed sm:text-2xl">

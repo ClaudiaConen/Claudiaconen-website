@@ -63,12 +63,6 @@ export default function ContactSection() {
     },
     {
       icon: Phone,
-      label: 'Telefon',
-      value: '+49 160 99142208',
-      href: 'tel:+4916099142208',
-    },
-    {
-      icon: Phone,
       label: 'WhatsApp',
       value: '+49 160 93102073',
       href: 'https://wa.me/4916093102073',

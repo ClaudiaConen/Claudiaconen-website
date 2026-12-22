@@ -136,7 +136,6 @@ export default function SEO({
         image: 'https://claudiaconen.com/og-claudia-conen.jpg',
         '@id': 'https://claudiaconen.com/',
         url: 'https://claudiaconen.com/',
-        telephone: '+49-160-99142208',
         email: 'claudiaconen@umsatzstimme.de',
         address: {
           '@type': 'PostalAddress',

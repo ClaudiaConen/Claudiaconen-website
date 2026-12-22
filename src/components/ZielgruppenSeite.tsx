@@ -383,9 +383,9 @@ export default function ZielgruppenSeite({ inhalt }: { inhalt: ZielgruppenInhalt
           )}
           {inhalt.telefonImKopf && (
             <p className={`mt-7 font-inter text-base ${s.kopfText}`}>
-              Erreichbar unter{' '}
-              <a href="tel:+4916099142208" className="font-montserrat font-bold underline decoration-[#D4AF37] decoration-2 underline-offset-4">
-                +49 160 99142208
+              Erreichbar per WhatsApp unter{' '}
+              <a href="https://wa.me/4916093102073" target="_blank" rel="noopener noreferrer" className="font-montserrat font-bold underline decoration-[#D4AF37] decoration-2 underline-offset-4">
+                +49 160 93102073
               </a>
               {' '}– auch kurzfristig.
             </p>

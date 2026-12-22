@@ -943,7 +943,7 @@ export default function KarussellGenerator() {
               <p className="text-base text-gray-600 mb-4">
                 <Link to="/" className="text-[#C9A227] hover:text-[#F7E7CE] font-bold underline decoration-2">ClaudiaConen.com</Link>
                 <span className="mx-2 text-gray-400">|</span>
-                <a href="tel:+4916099142208" className="text-[#C9A227] hover:text-[#F7E7CE] font-bold">0160 99 14 22 08</a>
+                <a href="https://wa.me/4916093102073" target="_blank" rel="noopener noreferrer" className="text-[#C9A227] hover:text-[#F7E7CE] font-bold">WhatsApp</a>
               </p>
               <div className="inline-flex items-center gap-2 bg-gradient-to-r from-[#F7E7CE]/10 to-[#C9A227]/10 px-6 py-3 rounded-full border-2 border-[#F7E7CE]/30">
                 <Sparkles className="w-4 h-4 text-[#C9A227]" />
